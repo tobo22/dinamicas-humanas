@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -38,28 +37,12 @@ html {
 
 body {
     min-height: 100vh;
-
-    background:
-        radial-gradient(
-            circle at 50% -15%,
-            #25252d 0%,
-            #0b0b0e 38%,
-            #09090c 70%
-        );
-
+    background: radial-gradient(circle at 50% -15%, #25252d 0%, #0b0b0e 38%, #09090c 70%);
     color: var(--text);
-
-    font-family:
-        Inter,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-button,
-input {
+button, input {
     font: inherit;
 }
 
@@ -71,11 +54,7 @@ button {
     display: none !important;
 }
 
-
-/* =========================================================
-   HEADER
-========================================================= */
-
+/* HEADER */
 header {
     text-align: center;
     padding: 58px 20px 28px;
@@ -102,11 +81,7 @@ header p {
     line-height: 1.7;
 }
 
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
-
+/* NAVIGATION */
 .nav-wrap {
     width: min(1150px, 92%);
     margin: 20px auto 55px;
@@ -116,28 +91,20 @@ header p {
     display: flex;
     justify-content: center;
     gap: 5px;
-
     padding: 5px;
-
     background: rgba(17,17,22,.8);
     border: 1px solid var(--border);
-
     border-radius: 14px;
 }
 
 .nav button {
     border: none;
     background: transparent;
-
     color: var(--muted);
-
     padding: 12px 35px;
-
     border-radius: 10px;
-
     font-size: 12px;
     font-weight: 700;
-
     transition: .2s;
 }
 
@@ -150,11 +117,7 @@ header p {
     color: #0a0a0c;
 }
 
-
-/* =========================================================
-   MAIN
-========================================================= */
-
+/* MAIN */
 .container {
     width: min(1150px, 92%);
     margin: auto;
@@ -165,15 +128,8 @@ header p {
 }
 
 @keyframes viewIn {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .section {
@@ -182,27 +138,18 @@ header p {
 
 .section-label {
     color: #666671;
-
     text-transform: uppercase;
     letter-spacing: 2px;
-
     font-size: 10px;
-
     margin-bottom: 17px;
 }
 
-
-/* =========================================================
-   PEOPLE VIEW
-========================================================= */
-
+/* PEOPLE VIEW */
 .people-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     gap: 20px;
-
     margin-bottom: 20px;
 }
 
@@ -213,17 +160,12 @@ header p {
 
 .primary-button {
     border: none;
-
     background: white;
     color: #09090c;
-
     padding: 12px 18px;
-
     border-radius: 11px;
-
     font-size: 12px;
     font-weight: 800;
-
     transition: .2s;
 }
 
@@ -231,50 +173,28 @@ header p {
     transform: translateY(-2px);
 }
 
-
-/* =========================================================
-   PERSON CARDS
-========================================================= */
-
+/* CARDS */
 .people-grid {
     display: grid;
-
-    grid-template-columns:
-        repeat(auto-fill, minmax(215px, 1fr));
-
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
     gap: 15px;
 }
 
 .person-card {
     position: relative;
-
     aspect-ratio: 1 / 1;
-
     overflow: hidden;
-
     background: var(--panel);
-
     border: 1px solid var(--border);
-
     border-radius: 20px;
-
     padding: 21px;
-
     cursor: grab;
-
-    transition:
-        transform .22s,
-        border-color .22s,
-        opacity .22s;
+    transition: transform .22s, border-color .22s, opacity .22s;
 }
 
 .person-card:hover {
     transform: translateY(-5px);
     border-color: var(--border-hover);
-}
-
-.person-card:active {
-    cursor: grabbing;
 }
 
 .person-card.dragging {
@@ -284,35 +204,28 @@ header p {
 
 .person-accent {
     position: absolute;
-
     top: 0;
     left: 0;
-
     width: 100%;
     height: 5px;
 }
 
 .person-index {
     color: #51515b;
-
     font-size: 9px;
     letter-spacing: 2px;
-
     margin-bottom: 25px;
 }
 
 .person-name {
     font-size: 24px;
     font-weight: 800;
-
     margin-bottom: 7px;
 }
 
 .person-attachment {
     color: var(--muted);
-
     font-size: 11px;
-
     margin-bottom: 17px;
 }
 
@@ -324,22 +237,16 @@ header p {
 
 .person-tag {
     background: #1c1c22;
-
     color: #90909a;
-
     border-radius: 6px;
-
     padding: 5px 7px;
-
     font-size: 9px;
 }
 
 .card-actions {
     position: absolute;
-
     right: 13px;
     bottom: 13px;
-
     display: flex;
     gap: 5px;
 }
@@ -347,15 +254,10 @@ header p {
 .card-action {
     width: 28px;
     height: 28px;
-
     border: 1px solid var(--border);
-
     background: #17171c;
-
     color: #777781;
-
     border-radius: 8px;
-
     font-size: 11px;
 }
 
@@ -366,34 +268,20 @@ header p {
 
 .empty {
     border: 1px dashed #303038;
-
     border-radius: 18px;
-
     padding: 50px 20px;
-
     text-align: center;
-
     color: #555560;
-
     font-size: 12px;
-
     grid-column: 1 / -1;
 }
 
-
-/* =========================================================
-   CREATOR
-========================================================= */
-
+/* CREATOR */
 .creator {
     background: var(--panel);
-
     border: 1px solid var(--border);
-
     border-radius: 22px;
-
     padding: 28px;
-
     margin-top: 25px;
 }
 
@@ -401,7 +289,6 @@ header p {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     margin-bottom: 28px;
 }
 
@@ -412,13 +299,9 @@ header p {
 .close-button {
     width: 32px;
     height: 32px;
-
     border: none;
-
     border-radius: 50%;
-
     background: #202027;
-
     color: #888892;
 }
 
@@ -428,42 +311,27 @@ header p {
 
 .input-label {
     display: block;
-
     color: #777781;
-
     text-transform: uppercase;
     letter-spacing: 1.5px;
-
     font-size: 9px;
-
     margin-bottom: 9px;
 }
 
 .name-input {
     width: 100%;
     max-width: 500px;
-
     padding: 13px 15px;
-
     background: #0b0b0e;
-
     color: white;
-
     border: 1px solid var(--border);
-
     border-radius: 10px;
-
     outline: none;
 }
 
 .name-input:focus {
     border-color: #55555f;
 }
-
-
-/* =========================================================
-   CATEGORIES
-========================================================= */
 
 .creator-category {
     margin-top: 32px;
@@ -473,103 +341,57 @@ header p {
     display: flex;
     align-items: center;
     gap: 8px;
-
     margin-bottom: 15px;
-
     font-size: 13px;
     font-weight: 750;
 }
 
 .category-subtitle {
     color: #64646e;
-
     font-size: 10px;
     font-weight: normal;
 }
 
-
-/* =========================================================
-   INFO
-========================================================= */
-
+/* INFO */
 .info-button {
     width: 18px;
     height: 18px;
-
     border: 1px solid #42424b;
-
     border-radius: 50%;
-
     background: transparent;
-
     color: #8b8b96;
-
     font-size: 10px;
-
     display: inline-flex;
-
     justify-content: center;
     align-items: center;
-
-    position: relative;
-}
-
-.info-button:hover {
-    color: white;
-    border-color: #777781;
 }
 
 .info-popup {
     position: fixed;
-
     z-index: 1000;
-
     width: min(320px, calc(100vw - 30px));
-
     background: #19191f;
-
     border: 1px solid #3a3a43;
-
-    box-shadow:
-        0 15px 45px rgba(0,0,0,.45);
-
+    box-shadow: 0 15px 45px rgba(0,0,0,.45);
     border-radius: 13px;
-
     padding: 16px;
-
     color: #aaaab4;
-
     font-size: 11px;
-
     line-height: 1.6;
 }
 
 .info-popup strong {
     display: block;
-
     color: white;
-
     font-size: 12px;
-
     margin-bottom: 6px;
 }
 
-
-/* =========================================================
-   ATTACHMENT
-========================================================= */
-
+/* ATTACHMENT */
 .attachment-grid {
     display: grid;
-
-    grid-template-columns:
-        repeat(4, 1fr);
-
+    grid-template-columns: repeat(4, 1fr);
     gap: 9px;
-}
-
-.choice {
-    position: relative;
 }
 
 .choice input {
@@ -579,44 +401,24 @@ header p {
 
 .choice label {
     display: block;
-
     background: #0c0c0f;
-
     border: 1px solid var(--border);
-
     border-radius: 11px;
-
     padding: 14px 10px;
-
     text-align: center;
-
     color: #85858f;
-
     font-size: 11px;
-
     cursor: pointer;
-
     transition: .2s;
-}
-
-.choice label:hover {
-    color: white;
-    border-color: #45454e;
 }
 
 .choice input:checked + label {
     background: rgba(155,92,255,.1);
-
     color: white;
-
     border-color: var(--purple);
 }
 
-
-/* =========================================================
-   LEVEL TRAITS
-========================================================= */
-
+/* LEVEL TRAITS */
 .level-row {
     margin-bottom: 22px;
 }
@@ -625,7 +427,6 @@ header p {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     margin-bottom: 9px;
 }
 
@@ -633,44 +434,28 @@ header p {
     display: flex;
     align-items: center;
     gap: 7px;
-
     font-size: 12px;
 }
 
 .level-current {
     color: #8c8c96;
-
     font-size: 10px;
 }
 
 .level-buttons {
     display: grid;
-
-    grid-template-columns:
-        repeat(5, 1fr);
-
+    grid-template-columns: repeat(5, 1fr);
     gap: 5px;
 }
 
 .level-button {
     border: 1px solid var(--border);
-
     background: #0c0c0f;
-
     color: #686872;
-
     border-radius: 8px;
-
     padding: 9px 4px;
-
     font-size: 9px;
-
     transition: .15s;
-}
-
-.level-button:hover {
-    color: white;
-    border-color: #45454e;
 }
 
 .level-button.active {
@@ -680,53 +465,35 @@ header p {
     font-weight: 750;
 }
 
-
-/* =========================================================
-   CHARACTERISTICS
-========================================================= */
-
+/* CHARACTERISTICS */
 .characteristic-grid {
     display: grid;
-
-    grid-template-columns:
-        repeat(2, 1fr);
-
+    grid-template-columns: repeat(2, 1fr);
     gap: 8px 12px;
 }
 
 .characteristic {
     display: grid;
-
     grid-template-columns: 1fr auto;
-
     align-items: center;
-
     gap: 10px;
-
     background: #0c0c0f;
-
     border: 1px solid var(--border);
-
     border-radius: 11px;
-
     padding: 10px;
 }
 
 .characteristic-name {
     display: flex;
     align-items: center;
-
     gap: 6px;
-
     color: #a0a0aa;
-
     font-size: 11px;
 }
 
 .small-info {
     width: 15px;
     height: 15px;
-
     font-size: 8px;
 }
 
@@ -738,20 +505,11 @@ header p {
 .mini-level {
     width: 15px;
     height: 15px;
-
     border: 1px solid #38383f;
-
     background: #17171c;
-
     border-radius: 4px;
-
     cursor: pointer;
-
     transition: .15s;
-}
-
-.mini-level:hover {
-    border-color: #777781;
 }
 
 .mini-level.active {
@@ -759,241 +517,154 @@ header p {
     border-color: white;
 }
 
-
-/* =========================================================
-   SAVE
-========================================================= */
-
+/* SAVE */
 .save-row {
     display: flex;
     justify-content: flex-end;
-
     margin-top: 30px;
-
     gap: 8px;
 }
 
 .secondary-button {
     border: 1px solid var(--border);
-
     background: transparent;
-
     color: #85858f;
-
     padding: 12px 17px;
-
     border-radius: 10px;
-
     font-size: 11px;
 }
 
-.secondary-button:hover {
-    color: white;
-    border-color: #55555f;
-}
-
-
-/* =========================================================
-   COMPARISON
-========================================================= */
-
+/* COMPARISON */
 .comparison-slots {
     display: grid;
-
-    grid-template-columns:
-        1fr 65px 1fr;
-
+    grid-template-columns: 1fr 65px 1fr;
     align-items: center;
-
     gap: 14px;
 }
 
 .drop-zone {
     min-height: 240px;
-
     background: rgba(255,255,255,.012);
-
     border: 2px dashed #303038;
-
     border-radius: 21px;
-
     transition: .25s;
 }
 
 .drop-zone.drag-over {
     background: rgba(255,255,255,.06);
-
     border-color: white;
-
     transform: scale(1.015);
 }
 
 .placeholder {
     min-height: 240px;
-
     display: flex;
     flex-direction: column;
-
     justify-content: center;
     align-items: center;
-
     color: #555560;
-
     font-size: 11px;
-
     text-align: center;
 }
 
 .placeholder strong {
     color: #797983;
-
     font-size: 14px;
-
     margin-bottom: 6px;
 }
 
 .vs {
     width: 50px;
     height: 50px;
-
     border-radius: 50%;
-
     background: var(--panel);
-
     border: 1px solid var(--border);
-
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     color: #777781;
-
     font-size: 10px;
     font-weight: 800;
 }
 
 .selected {
     position: relative;
-
     min-height: 240px;
-
     padding: 27px;
-
     animation: selectedIn .25s ease;
 }
 
 @keyframes selectedIn {
-    from {
-        opacity: 0;
-        transform: scale(.96);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+    from { opacity: 0; transform: scale(.96); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 .selected-dot {
     width: 10px;
     height: 10px;
-
     border-radius: 50%;
-
     margin-bottom: 13px;
 }
 
 .selected h2 {
     font-size: 27px;
-
     margin-bottom: 5px;
 }
 
 .selected p {
     color: var(--muted);
-
     font-size: 11px;
 }
 
 .selected-tags {
     display: flex;
     flex-wrap: wrap;
-
     gap: 5px;
-
     margin-top: 20px;
 }
 
 .selected-remove {
     position: absolute;
-
     top: 13px;
     right: 13px;
-
     width: 27px;
     height: 27px;
-
     border: none;
-
     border-radius: 50%;
-
     background: #23232a;
-
     color: #85858f;
 }
 
-.selected-remove:hover {
-    color: white;
-}
-
-
-/* =========================================================
-   INVENTORY
-========================================================= */
-
+/* INVENTORY */
 .inventory {
     margin-top: 28px;
 }
 
 .inventory-title {
     color: #62626d;
-
     text-transform: uppercase;
-
     letter-spacing: 2px;
-
     font-size: 9px;
-
     margin-bottom: 11px;
 }
 
 .inventory-list {
     display: flex;
-
     gap: 7px;
-
     overflow-x: auto;
-
     padding-bottom: 5px;
 }
 
 .inventory-card {
     flex: 0 0 auto;
-
     padding: 10px 13px;
-
     border: 1px solid var(--border);
-
     border-radius: 9px;
-
     background: var(--panel);
-
     color: #8b8b95;
-
     font-size: 10px;
-
-    cursor: grab;
+    cursor: pointer;
+    user-select: none;
 }
 
 .inventory-card:hover {
@@ -1001,95 +672,51 @@ header p {
     border-color: #55555f;
 }
 
-.inventory-card:active {
-    cursor: grabbing;
-}
-
-
-/* =========================================================
-   SITUATIONS
-========================================================= */
-
+/* SITUATIONS */
 .situations {
     margin-top: 32px;
 }
 
 .situation-label {
     text-align: center;
-
     color: #666671;
-
     text-transform: uppercase;
-
     letter-spacing: 2px;
-
     font-size: 9px;
-
     margin-bottom: 12px;
 }
 
 .situation-list {
     display: flex;
-
     justify-content: center;
-
     flex-wrap: wrap;
-
     gap: 7px;
 }
 
 .situation {
     border: 1px solid var(--border);
-
     background: var(--panel);
-
     color: #85858f;
-
     border-radius: 30px;
-
     padding: 9px 13px;
-
     font-size: 10px;
-
     transition: .2s;
-}
-
-.situation:hover {
-    color: white;
-    border-color: #55555f;
 }
 
 .situation.active {
     color: #09090c;
-
     background: white;
-
     border-color: white;
 }
 
-
-/* =========================================================
-   RESULT
-========================================================= */
-
+/* RESULT */
 .result {
     display: none;
-
     margin-top: 35px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #16161c,
-            #101014
-        );
-
+    background: linear-gradient(145deg, #16161c, #101014);
     border: 1px solid var(--border);
-
     border-radius: 22px;
-
     padding: 30px;
-
     animation: resultIn .35s ease;
 }
 
@@ -1099,73 +726,41 @@ header p {
 
 .result-heading {
     text-align: center;
-
     margin-bottom: 30px;
 }
 
 .result-eyebrow {
     color: #666671;
-
     text-transform: uppercase;
-
     letter-spacing: 2px;
-
     font-size: 9px;
-
     margin-bottom: 10px;
-}
-
-.result-heading h2 {
-    font-size: clamp(24px, 4vw, 37px);
-
-    letter-spacing: -1px;
-}
-
-.result-heading p {
-    color: var(--muted);
-
-    font-size: 11px;
-
-    margin-top: 7px;
 }
 
 .reactions {
     display: grid;
-
-    grid-template-columns:
-        1fr 1fr;
-
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
 }
 
 .reaction {
     background: #101014;
-
     border: 1px solid var(--border);
-
     border-radius: 15px;
-
     padding: 21px;
 }
 
 .reaction-head {
     display: flex;
     align-items: center;
-
     gap: 8px;
-
     margin-bottom: 17px;
 }
 
 .reaction-dot {
     width: 8px;
     height: 8px;
-
     border-radius: 50%;
-}
-
-.reaction h3 {
-    font-size: 14px;
 }
 
 .reaction ul {
@@ -1174,3418 +769,921 @@ header p {
 
 .reaction li {
     position: relative;
-
     padding-left: 15px;
-
     color: #a3a3ad;
-
     font-size: 11px;
-
     line-height: 1.6;
-
     margin-bottom: 10px;
 }
 
 .reaction li::before {
     content: "";
-
     position: absolute;
-
     left: 0;
     top: 7px;
-
     width: 4px;
     height: 4px;
-
     border-radius: 50%;
-
     background: #666671;
 }
 
 .dynamic {
     margin-top: 12px;
-
     padding: 22px;
-
     border: 1px solid var(--border);
-
     border-radius: 15px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #19191f,
-            #111116
-        );
-}
-
-.dynamic h3 {
-    font-size: 14px;
-
-    margin-bottom: 10px;
-}
-
-.dynamic p {
-    color: #a4a4ae;
-
-    font-size: 12px;
-
-    line-height: 1.7;
+    background: linear-gradient(135deg, #19191f, #111116);
 }
 
 .tension {
     margin-top: 15px;
-
     padding: 12px;
-
     border-radius: 9px;
-
     background: #15151a;
-
     color: #85858f;
-
     font-size: 10px;
-
     line-height: 1.6;
-}
-
-.tension strong {
-    color: #b1b1ba;
 }
 
 .disclaimer {
     margin-top: 18px;
-
     color: #50505a;
-
     text-align: center;
-
     font-size: 9px;
-
     line-height: 1.6;
 }
 
+/* MODAL DE SELECCIÓN RÁPIDA (MÓVIL) */
+.mobile-selector-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
 
-/* =========================================================
-   RESPONSIVE
-========================================================= */
+.mobile-selector-modal {
+    background: #17171d;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    width: min(340px, 100%);
+    text-align: center;
+}
+
+.mobile-selector-modal h3 {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.mobile-selector-modal p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.mobile-selector-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mobile-selector-btn {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #0c0c0f;
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.mobile-selector-btn:hover {
+    background: white;
+    color: #09090c;
+}
 
 @media (max-width: 800px) {
-
-    .comparison-slots {
-        grid-template-columns: 1fr;
-    }
-
-    .vs {
-        margin: auto;
-    }
-
-    .attachment-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .reactions {
-        grid-template-columns: 1fr;
-    }
+    .comparison-slots { grid-template-columns: 1fr; }
+    .vs { margin: auto; }
+    .attachment-grid { grid-template-columns: repeat(2, 1fr); }
+    .reactions { grid-template-columns: 1fr; }
 }
-
 
 @media (max-width: 600px) {
-
-    header {
-        padding-top: 40px;
-    }
-
-    header h1 {
-        letter-spacing: -3px;
-    }
-
-    .nav button {
-        padding: 11px 22px;
-    }
-
-    .creator {
-        padding: 20px;
-    }
-
-    .characteristic-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .people-top {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .people-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .person-card {
-        padding: 16px;
-    }
-
-    .person-name {
-        font-size: 19px;
-    }
-
-    .result {
-        padding: 20px;
-    }
+    header { padding-top: 40px; }
+    header h1 { letter-spacing: -3px; }
+    .nav button { padding: 11px 22px; }
+    .creator { padding: 20px; }
+    .characteristic-grid { grid-template-columns: 1fr; }
+    .people-top { align-items: flex-start; flex-direction: column; }
+    .people-grid { grid-template-columns: 1fr 1fr; }
+    .person-card { padding: 16px; }
+    .person-name { font-size: 19px; }
+    .result { padding: 20px; }
 }
-
 </style>
 </head>
 
-
 <body>
 
-
-<!-- =====================================================
-     HEADER
-===================================================== -->
-
 <header>
-
-    <div class="logo">
-        HUMAN DYNAMICS
-    </div>
-
-    <h1>
-        PERSONA
-    </h1>
-
-    <p>
-        Construí personas a partir de diferentes características
-        y explorá cómo podrían reaccionar e interactuar.
-    </p>
-
+    <div class="logo">HUMAN DYNAMICS</div>
+    <h1>PERSONA</h1>
+    <p>Construí personas a partir de diferentes características y explorá cómo podrían reaccionar e interactuar.</p>
 </header>
 
-
-<!-- =====================================================
-     NAV
-===================================================== -->
-
 <div class="nav-wrap">
-
     <nav class="nav">
-
-        <button
-            class="nav-button active"
-            data-view="compare">
-
-            Comparar
-
-        </button>
-
-        <button
-            class="nav-button"
-            data-view="people">
-
-            Personas
-
-        </button>
-
+        <button class="nav-button active" data-view="compare">Comparar</button>
+        <button class="nav-button" data-view="people">Personas</button>
     </nav>
-
 </div>
-
 
 <main class="container">
 
-
-<!-- =====================================================
-     COMPARAR
-===================================================== -->
-
-<section
-    id="compareView"
-    class="view">
-
-
+<section id="compareView" class="view">
     <div class="section">
-
-        <div class="section-label">
-            Comparador
-        </div>
-
+        <div class="section-label">Comparador</div>
 
         <div class="comparison-slots">
-
-
-            <!-- PERSON A -->
-
-            <div
-                class="drop-zone"
-                id="dropA"
-                data-slot="A">
-
+            <div class="drop-zone" id="dropA" data-slot="A">
                 <div class="placeholder">
-
-                    <strong>
-                        PERSONA A
-                    </strong>
-
-                    Arrastrá una persona aquí
-
+                    <strong>PERSONA A</strong>
+                    Arrastrá o tocá una persona
                 </div>
-
             </div>
 
+            <div class="vs">VS</div>
 
-            <div class="vs">
-                VS
-            </div>
-
-
-            <!-- PERSON B -->
-
-            <div
-                class="drop-zone"
-                id="dropB"
-                data-slot="B">
-
+            <div class="drop-zone" id="dropB" data-slot="B">
                 <div class="placeholder">
-
-                    <strong>
-                        PERSONA B
-                    </strong>
-
-                    Arrastrá una persona aquí
-
+                    <strong>PERSONA B</strong>
+                    Arrastrá o tocá una persona
                 </div>
-
             </div>
-
-
         </div>
-
-
-        <!-- INVENTORY -->
 
         <div class="inventory">
-
-            <div class="inventory-title">
-                Arrastrar personas
+            <div class="inventory-title">Seleccionar / Arrastrar personas</div>
+            <div class="inventory-list" id="inventoryList">
+                <span style="color:#555560; font-size:10px;">Creá personas desde la pestaña "Personas".</span>
             </div>
-
-            <div
-                class="inventory-list"
-                id="inventoryList">
-
-                <span
-                    style="
-                    color:#555560;
-                    font-size:10px;
-                    ">
-
-                    Creá personas desde la pestaña
-                    "Personas".
-
-                </span>
-
-            </div>
-
         </div>
-
-
-        <!-- SITUATIONS -->
 
         <div class="situations">
-
-            <div class="situation-label">
-                Situación
-            </div>
-
-
+            <div class="situation-label">Situación</div>
             <div class="situation-list">
-
-
-                <button
-                    class="situation active"
-                    data-situation="discussion">
-
-                    Discusión
-
-                </button>
-
-
-                <button
-                    class="situation"
-                    data-situation="message">
-
-                    Mensaje en visto
-
-                </button>
-
-
-                <button
-                    class="situation"
-                    data-situation="space">
-
-                    Necesita espacio
-
-                </button>
-
-
-                <button
-                    class="situation"
-                    data-situation="criticism">
-
-                    Crítica
-
-                </button>
-
-
-                <button
-                    class="situation"
-                    data-situation="jealousy">
-
-                    Celos
-
-                </button>
-
-
-                <button
-                    class="situation"
-                    data-situation="failure">
-
-                    Fracaso
-
-                </button>
-
-
-                <button
-                    class="situation"
-                    data-situation="change">
-
-                    Cambio inesperado
-
-                </button>
-
-
-                <button
-                    class="situation"
-                    data-situation="affection">
-
-                    Demostración de afecto
-
-                </button>
-
-
-                <button
-                    class="situation"
-                    data-situation="team">
-
-                    Trabajo en equipo
-
-                </button>
-
-
+                <button class="situation active" data-situation="discussion">Discusión</button>
+                <button class="situation" data-situation="message">Mensaje en visto</button>
+                <button class="situation" data-situation="space">Necesita espacio</button>
+                <button class="situation" data-situation="criticism">Crítica</button>
+                <button class="situation" data-situation="jealousy">Celos</button>
+                <button class="situation" data-situation="failure">Fracaso</button>
+                <button class="situation" data-situation="change">Cambio inesperado</button>
+                <button class="situation" data-situation="affection">Demostración de afecto</button>
+                <button class="situation" data-situation="team">Trabajo en equipo</button>
             </div>
-
         </div>
 
-
-        <!-- RESULT -->
-
-        <div
-            class="result"
-            id="result">
-
-
+        <div class="result" id="result">
             <div class="result-heading">
-
-                <div class="result-eyebrow">
-                    dinámica probable
-                </div>
-
-                <h2 id="resultTitle">
-                    —
-                </h2>
-
-                <p id="resultSituation">
-                    —
-                </p>
-
+                <div class="result-eyebrow">dinámica probable</div>
+                <h2 id="resultTitle">—</h2>
+                <p id="resultSituation">—</p>
             </div>
-
 
             <div class="reactions">
-
-
                 <div class="reaction">
-
                     <div class="reaction-head">
-
-                        <div
-                            class="reaction-dot"
-                            id="dotA">
-                        </div>
-
-                        <h3 id="reactionNameA">
-                            Persona A
-                        </h3>
-
+                        <div class="reaction-dot" id="dotA"></div>
+                        <h3 id="reactionNameA">Persona A</h3>
                     </div>
-
                     <ul id="reactionA"></ul>
-
                 </div>
-
 
                 <div class="reaction">
-
                     <div class="reaction-head">
-
-                        <div
-                            class="reaction-dot"
-                            id="dotB">
-                        </div>
-
-                        <h3 id="reactionNameB">
-                            Persona B
-                        </h3>
-
+                        <div class="reaction-dot" id="dotB"></div>
+                        <h3 id="reactionNameB">Persona B</h3>
                     </div>
-
                     <ul id="reactionB"></ul>
-
                 </div>
-
-
             </div>
-
 
             <div class="dynamic">
-
-                <h3>
-                    ¿Qué puede pasar entre ellos?
-                </h3>
-
-                <p id="dynamicText">
-                    —
-                </p>
-
+                <h3>¿Qué puede pasar entre ellos?</h3>
+                <p id="dynamicText">—</p>
                 <div class="tension">
-
-                    <strong>
-                        Punto de tensión:
-                    </strong>
-
-                    <span id="tensionText">
-                        —
-                    </span>
-
+                    <strong>Punto de tensión:</strong>
+                    <span id="tensionText">—</span>
                 </div>
-
             </div>
-
 
             <div class="disclaimer">
-
-                Las respuestas representan tendencias hipotéticas
-                y no predicciones psicológicas individuales.
-                Los rasgos no determinan por sí solos la conducta.
-
+                Las respuestas representan tendencias hipotéticas y no predicciones psicológicas individuales. Los rasgos no determinan por sí solos la conducta.
             </div>
-
         </div>
-
     </div>
-
 </section>
 
-
-
-<!-- =====================================================
-     PERSONAS
-===================================================== -->
-
-<section
-    id="peopleView"
-    class="view hidden">
-
-
+<section id="peopleView" class="view hidden">
     <div class="section">
-
-
         <div class="people-top">
-
             <div>
-
-                <div class="section-label">
-                    Personas
-                </div>
-
-                <div class="people-description">
-                    Creá, editá y guardá tus propios perfiles.
-                </div>
-
+                <div class="section-label">Personas</div>
+                <div class="people-description">Creá, editá y guardá tus propios perfiles.</div>
             </div>
-
-
-            <button
-                class="primary-button"
-                id="newPersonButton">
-
-                + Crear persona
-
-            </button>
-
+            <button class="primary-button" id="newPersonButton">+ Crear persona</button>
         </div>
 
+        <div class="people-grid" id="peopleGrid"></div>
 
-        <div
-            class="people-grid"
-            id="peopleGrid">
-
-        </div>
-
-
-        <!-- CREATOR -->
-
-        <div
-            class="creator hidden"
-            id="creator">
-
-
+        <div class="creator hidden" id="creator">
             <div class="creator-header">
-
-                <h2 id="creatorTitle">
-                    Crear persona
-                </h2>
-
-                <button
-                    class="close-button"
-                    id="closeCreator">
-
-                    ×
-
-                </button>
-
+                <h2 id="creatorTitle">Crear persona</h2>
+                <button class="close-button" id="closeCreator">×</button>
             </div>
-
-
-            <!-- NAME -->
 
             <div>
-
-                <label class="input-label">
-                    Nombre
-                </label>
-
-                <input
-                    class="name-input"
-                    id="personName"
-                    placeholder="Ej: Tobo"
-                    maxlength="25">
-
+                <label class="input-label">Nombre</label>
+                <input class="name-input" id="personName" placeholder="Ej: Tobo" maxlength="25">
             </div>
 
-
-            <!-- APEGO -->
-
             <div class="creator-category">
-
                 <div class="category-title">
-
                     Estilo de apego
-
-                    <button
-                        class="info-button"
-                        data-info-title="Estilos de apego"
-                        data-info="
-                        Describe patrones relacionados con la forma
-                        en que una persona puede experimentar la
-                        cercanía, la confianza, la distancia y los
-                        vínculos interpersonales.
-                        ">
-
-                        i
-
-                    </button>
-
+                    <button class="info-button" data-info-title="Estilos de apego" data-info="Describe patrones relacionados con la forma en que una persona experimenta la cercanía, la confianza y la distancia.">i</button>
                 </div>
-
-
                 <div class="attachment-grid">
-
-
                     <div class="choice">
-
-                        <input
-                            type="radio"
-                            name="attachment"
-                            id="attachSecure"
-                            value="Seguro"
-                            checked>
-
-                        <label for="attachSecure">
-                            Seguro
-                        </label>
-
+                        <input type="radio" name="attachment" id="attachSecure" value="Seguro" checked>
+                        <label for="attachSecure">Seguro</label>
                     </div>
-
-
                     <div class="choice">
-
-                        <input
-                            type="radio"
-                            name="attachment"
-                            id="attachAnxious"
-                            value="Ansioso">
-
-                        <label for="attachAnxious">
-                            Ansioso
-                        </label>
-
+                        <input type="radio" name="attachment" id="attachAnxious" value="Ansioso">
+                        <label for="attachAnxious">Ansioso</label>
                     </div>
-
-
                     <div class="choice">
-
-                        <input
-                            type="radio"
-                            name="attachment"
-                            id="attachAvoidant"
-                            value="Evitativo">
-
-                        <label for="attachAvoidant">
-                            Evitativo
-                        </label>
-
+                        <input type="radio" name="attachment" id="attachAvoidant" value="Evitativo">
+                        <label for="attachAvoidant">Evitativo</label>
                     </div>
-
-
                     <div class="choice">
-
-                        <input
-                            type="radio"
-                            name="attachment"
-                            id="attachFearful"
-                            value="Temeroso-evitativo">
-
-                        <label for="attachFearful">
-                            Temeroso-evitativo
-                        </label>
-
+                        <input type="radio" name="attachment" id="attachFearful" value="Temeroso-evitativo">
+                        <label for="attachFearful">Temeroso-evitativo</label>
                     </div>
-
                 </div>
-
             </div>
-
-
-            <!-- BIG FIVE -->
 
             <div class="creator-category">
-
                 <div class="category-title">
-
-                    Rasgos de personalidad
-
-                    <span class="category-subtitle">
-                        dimensiones generales
-                    </span>
-
+                    Rasgos de personalidad <span class="category-subtitle">dimensiones generales</span>
                 </div>
-
-
-                <!-- OPENNESS -->
-
-                <div
-                    class="level-row"
-                    data-trait="openness">
-
+                <div class="level-row" data-trait="openness">
                     <div class="level-head">
-
-                        <div class="level-name">
-
-                            Apertura
-
-                            <button
-                                class="info-button"
-                                data-info-title="Apertura a la experiencia"
-                                data-info="
-                                Se relaciona con curiosidad,
-                                imaginación, interés por ideas nuevas,
-                                creatividad y disposición a explorar
-                                experiencias diferentes.
-                                ">
-
-                                i
-
-                            </button>
-
-                        </div>
-
-                        <span
-                            class="level-current"
-                            data-current="openness">
-
-                            Normal
-
-                        </span>
-
+                        <div class="level-name">Apertura <button class="info-button" data-info-title="Apertura" data-info="Curiosidad, creatividad y exploración.">i</button></div>
+                        <span class="level-current" data-current="openness">Normal</span>
                     </div>
-
-
-                    <div
-                        class="level-buttons"
-                        data-level="openness">
-
-                    </div>
-
+                    <div class="level-buttons" data-level="openness"></div>
                 </div>
-
-
-                <!-- CONSCIENTIOUSNESS -->
-
-                <div
-                    class="level-row"
-                    data-trait="conscientiousness">
-
+                <div class="level-row" data-trait="conscientiousness">
                     <div class="level-head">
-
-                        <div class="level-name">
-
-                            Responsabilidad
-
-                            <button
-                                class="info-button"
-                                data-info-title="Responsabilidad"
-                                data-info="
-                                Se relaciona con organización,
-                                constancia, planificación, autocontrol
-                                y tendencia a cumplir objetivos.
-                                ">
-
-                                i
-
-                            </button>
-
-                        </div>
-
-                        <span
-                            class="level-current"
-                            data-current="conscientiousness">
-
-                            Normal
-
-                        </span>
-
+                        <div class="level-name">Responsabilidad <button class="info-button" data-info-title="Responsabilidad" data-info="Organización y cumplimiento.">i</button></div>
+                        <span class="level-current" data-current="conscientiousness">Normal</span>
                     </div>
-
-
-                    <div
-                        class="level-buttons"
-                        data-level="conscientiousness">
-
-                    </div>
-
+                    <div class="level-buttons" data-level="conscientiousness"></div>
                 </div>
-
-
-                <!-- EXTRAVERSION -->
-
-                <div
-                    class="level-row"
-                    data-trait="extraversion">
-
+                <div class="level-row" data-trait="extraversion">
                     <div class="level-head">
-
-                        <div class="level-name">
-
-                            Extraversión
-
-                            <button
-                                class="info-button"
-                                data-info-title="Extraversión"
-                                data-info="
-                                Se relaciona con energía social,
-                                búsqueda de interacción, expresividad
-                                y tendencia a obtener estimulación
-                                mediante el entorno social.
-                                ">
-
-                                i
-
-                            </button>
-
-                        </div>
-
-                        <span
-                            class="level-current"
-                            data-current="extraversion">
-
-                            Normal
-
-                        </span>
-
+                        <div class="level-name">Extraversión <button class="info-button" data-info-title="Extraversión" data-info="Energía social e interacción.">i</button></div>
+                        <span class="level-current" data-current="extraversion">Normal</span>
                     </div>
-
-
-                    <div
-                        class="level-buttons"
-                        data-level="extraversion">
-
-                    </div>
-
+                    <div class="level-buttons" data-level="extraversion"></div>
                 </div>
-
-
-                <!-- AGREEABLENESS -->
-
-                <div
-                    class="level-row"
-                    data-trait="agreeableness">
-
+                <div class="level-row" data-trait="agreeableness">
                     <div class="level-head">
-
-                        <div class="level-name">
-
-                            Amabilidad
-
-                            <button
-                                class="info-button"
-                                data-info-title="Amabilidad"
-                                data-info="
-                                Se relaciona con cooperación,
-                                consideración hacia otras personas,
-                                empatía y tendencia a mantener
-                                relaciones cooperativas.
-                                ">
-
-                                i
-
-                            </button>
-
-                        </div>
-
-                        <span
-                            class="level-current"
-                            data-current="agreeableness">
-
-                            Normal
-
-                        </span>
-
+                        <div class="level-name">Amabilidad <button class="info-button" data-info-title="Amabilidad" data-info="Cooperación y empatía.">i</button></div>
+                        <span class="level-current" data-current="agreeableness">Normal</span>
                     </div>
-
-
-                    <div
-                        class="level-buttons"
-                        data-level="agreeableness">
-
-                    </div>
-
+                    <div class="level-buttons" data-level="agreeableness"></div>
                 </div>
-
-
-                <!-- NEUROTICISM -->
-
-                <div
-                    class="level-row"
-                    data-trait="neuroticism">
-
+                <div class="level-row" data-trait="neuroticism">
                     <div class="level-head">
-
-                        <div class="level-name">
-
-                            Neuroticismo
-
-                            <button
-                                class="info-button"
-                                data-info-title="Neuroticismo"
-                                data-info="
-                                Se relaciona con la tendencia a
-                                experimentar emociones negativas,
-                                preocupación, sensibilidad al estrés
-                                y reactividad emocional.
-                                ">
-
-                                i
-
-                            </button>
-
-                        </div>
-
-                        <span
-                            class="level-current"
-                            data-current="neuroticism">
-
-                            Normal
-
-                        </span>
-
+                        <div class="level-name">Neuroticismo <button class="info-button" data-info-title="Neuroticismo" data-info="Reactividad emocional y sensibilidad al estrés.">i</button></div>
+                        <span class="level-current" data-current="neuroticism">Normal</span>
                     </div>
-
-
-                    <div
-                        class="level-buttons"
-                        data-level="neuroticism">
-
-                    </div>
-
+                    <div class="level-buttons" data-level="neuroticism"></div>
                 </div>
-
             </div>
-
-
-            <!-- CHARACTERISTICS -->
 
             <div class="creator-category">
-
                 <div class="category-title">
-
-                    Características
-
-                    <span class="category-subtitle">
-                        tendencias descriptivas
-                    </span>
-
+                    Características <span class="category-subtitle">tendencias descriptivas</span>
                 </div>
-
-
-                <div
-                    class="characteristic-grid"
-                    id="characteristicGrid">
-
-                </div>
-
+                <div class="characteristic-grid" id="characteristicGrid"></div>
             </div>
-
 
             <div class="save-row">
-
-                <button
-                    class="secondary-button"
-                    id="cancelPerson">
-
-                    Cancelar
-
-                </button>
-
-                <button
-                    class="primary-button"
-                    id="savePerson">
-
-                    Guardar persona
-
-                </button>
-
+                <button class="secondary-button" id="cancelPerson">Cancelar</button>
+                <button class="primary-button" id="savePerson">Guardar persona</button>
             </div>
-
-
         </div>
-
     </div>
-
 </section>
-
 </main>
 
-
-
 <script>
-
-/* =========================================================
-   CONSTANTS
-========================================================= */
-
-const LEVELS = [
-    "Nulo",
-    "Poco",
-    "Normal",
-    "Bastante",
-    "Total"
-];
-
-
-const TRAITS = [
-    "openness",
-    "conscientiousness",
-    "extraversion",
-    "agreeableness",
-    "neuroticism"
-];
-
-
+const LEVELS = ["Nulo", "Poco", "Normal", "Bastante", "Total"];
+const TRAITS = ["openness", "conscientiousness", "extraversion", "agreeableness", "neuroticism"];
 const CHARACTERISTICS = [
-
-    {
-        id: "creative",
-        name: "Creativo",
-        info: "Tendencia a generar ideas, asociaciones o soluciones originales."
-    },
-
-    {
-        id: "imaginative",
-        name: "Imaginativo",
-        info: "Tendencia a utilizar con frecuencia la imaginación y la representación mental."
-    },
-
-    {
-        id: "curious",
-        name: "Curioso",
-        info: "Interés por descubrir información, experiencias o perspectivas nuevas."
-    },
-
-    {
-        id: "independent",
-        name: "Independiente",
-        info: "Tendencia a preferir autonomía y tomar decisiones por cuenta propia."
-    },
-
-    {
-        id: "reserved",
-        name: "Reservado",
-        info: "Tendencia a compartir poco de sí mismo y mantener cierta distancia social."
-    },
-
-    {
-        id: "social",
-        name: "Sociable",
-        info: "Tendencia a buscar interacción y mantener contacto frecuente con otras personas."
-    },
-
-    {
-        id: "assertive",
-        name: "Asertivo",
-        info: "Tendencia a expresar necesidades, opiniones y límites de manera directa."
-    },
-
-    {
-        id: "empathetic",
-        name: "Empático",
-        info: "Tendencia a prestar atención a los estados emocionales y perspectivas de otras personas."
-    },
-
-    {
-        id: "competitive",
-        name: "Competitivo",
-        info: "Tendencia a compararse o esforzarse por alcanzar un resultado superior."
-    },
-
-    {
-        id: "cooperative",
-        name: "Cooperativo",
-        info: "Tendencia a priorizar colaboración y objetivos compartidos."
-    },
-
-    {
-        id: "perfectionist",
-        name: "Perfeccionista",
-        info: "Tendencia a establecer estándares elevados y prestar mucha atención a los errores."
-    },
-
-    {
-        id: "impulsive",
-        name: "Impulsivo",
-        info: "Tendencia a responder rápidamente sin analizar completamente las consecuencias."
-    },
-
-    {
-        id: "patient",
-        name: "Paciente",
-        info: "Tendencia a tolerar esperas, frustraciones o procesos prolongados."
-    },
-
-    {
-        id: "impatient",
-        name: "Impaciente",
-        info: "Tendencia a experimentar incomodidad ante esperas o falta de resultados."
-    },
-
-    {
-        id: "criticism",
-        name: "Sensible a la crítica",
-        info: "Tendencia a verse afectado emocionalmente por comentarios negativos o evaluaciones."
-    },
-
-    {
-        id: "approval",
-        name: "Busca aprobación",
-        info: "Tendencia a valorar especialmente la aceptación y validación de otras personas."
-    },
-
-    {
-        id: "space",
-        name: "Necesita espacio",
-        info: "Tendencia a necesitar períodos de autonomía o distancia para sentirse cómodo."
-    },
-
-    {
-        id: "avoidConflict",
-        name: "Evita confrontaciones",
-        info: "Tendencia a reducir o evitar situaciones de enfrentamiento directo."
-    },
-
-    {
-        id: "confrontational",
-        name: "Confrontativo",
-        info: "Tendencia a abordar desacuerdos de manera directa."
-    },
-
-    {
-        id: "analytical",
-        name: "Analítico",
-        info: "Tendencia a descomponer problemas y buscar explicaciones antes de actuar."
-    },
-
-    {
-        id: "intuitive",
-        name: "Intuitivo",
-        info: "Tendencia a confiar en impresiones globales o sensaciones al tomar decisiones."
-    },
-
-    {
-        id: "spontaneous",
-        name: "Espontáneo",
-        info: "Tendencia a actuar con flexibilidad y poca planificación previa."
-    },
-
-    {
-        id: "controlling",
-        name: "Controlador",
-        info: "Tendencia a intentar organizar o influir fuertemente sobre el entorno."
-    },
-
-    {
-        id: "flexible",
-        name: "Flexible",
-        info: "Tendencia a adaptarse cuando cambian los planes o circunstancias."
-    },
-
-    {
-        id: "distrustful",
-        name: "Desconfiado",
-        info: "Tendencia a cuestionar las intenciones o fiabilidad de otras personas."
-    },
-
-    {
-        id: "optimistic",
-        name: "Optimista",
-        info: "Tendencia a esperar resultados favorables y encontrar posibilidades positivas."
-    },
-
-    {
-        id: "pessimistic",
-        name: "Pesimista",
-        info: "Tendencia a anticipar dificultades o resultados desfavorables."
-    },
-
-    {
-        id: "protective",
-        name: "Protector",
-        info: "Tendencia a cuidar, defender o asumir responsabilidad por personas cercanas."
-    },
-
-    {
-        id: "adventurous",
-        name: "Aventurero",
-        info: "Tendencia a buscar experiencias nuevas, intensas o poco convencionales."
-    },
-
-    {
-        id: "traditional",
-        name: "Tradicional",
-        info: "Tendencia a valorar estructuras, costumbres y formas conocidas de hacer las cosas."
-    },
-
-    {
-        id: "adaptable",
-        name: "Adaptable",
-        info: "Tendencia a modificar conductas o estrategias según las circunstancias."
-    },
-
-    {
-        id: "persistent",
-        name: "Persistente",
-        info: "Tendencia a continuar intentando alcanzar un objetivo pese a las dificultades."
-    },
-
-    {
-        id: "emotional",
-        name: "Emocional",
-        info: "Tendencia a experimentar y expresar las emociones de forma marcada."
-    },
-
-    {
-        id: "rational",
-        name: "Racional",
-        info: "Tendencia a priorizar análisis, lógica y evidencia al tomar decisiones."
-    },
-
-    {
-        id: "direct",
-        name: "Directo",
-        info: "Tendencia a comunicar ideas de forma clara y poco indirecta."
-    },
-
-    {
-        id: "diplomatic",
-        name: "Diplomático",
-        info: "Tendencia a adaptar la comunicación para reducir tensiones y mantener cooperación."
-    },
-
-    {
-        id: "jealous",
-        name: "Celoso",
-        info: "Tendencia a experimentar preocupación ante posibles amenazas a una relación."
-    },
-
-    {
-        id: "humorous",
-        name: "Bromista",
-        info: "Tendencia a utilizar humor y juego social durante las interacciones."
-    },
-
-    {
-        id: "serious",
-        name: "Serio",
-        info: "Tendencia a mantener un estilo de interacción más formal o contenido."
-    },
-
-    {
-        id: "leader",
-        name: "Líder",
-        info: "Tendencia a tomar iniciativa, coordinar o asumir dirección dentro de un grupo."
-    },
-
-    {
-        id: "follower",
-        name: "Seguidor",
-        info: "Tendencia a sentirse cómodo siguiendo estructuras o decisiones de otras personas."
-    },
-
-    {
-        id: "recognition",
-        name: "Busca reconocimiento",
-        info: "Tendencia a valorar que otras personas reconozcan sus logros o aportes."
-    },
-
-    {
-        id: "tolerant",
-        name: "Tolerante",
-        info: "Tendencia a aceptar diferencias de opiniones, hábitos o formas de vida."
-    }
-
+    { id: "creative", name: "Creativo", info: "Genera ideas originales." },
+    { id: "imaginative", name: "Imaginativo", info: "Representación mental activa." },
+    { id: "curious", name: "Curioso", info: "Interés por aprender." },
+    { id: "independent", name: "Independiente", info: "Prefiere autonomía." },
+    { id: "reserved", name: "Reservado", info: "Mantiene cierta distancia social." },
+    { id: "social", name: "Sociable", info: "Busca contacto interpersonal." },
+    { id: "assertive", name: "Asertivo", info: "Expresa ideas directamente." },
+    { id: "empathetic", name: "Empático", info: "Sensible a estados emocionales." },
+    { id: "competitive", name: "Competitivo", info: "Busca superar a otros." },
+    { id: "cooperative", name: "Cooperativo", info: "Prioriza el trabajo en equipo." },
+    { id: "perfectionist", name: "Perfeccionista", info: "Atención extrema a errores." },
+    { id: "impulsive", name: "Impulsivo", info: "Actúa sin pensar demasiado." },
+    { id: "patient", name: "Paciente", info: "Tolera esperas." },
+    { id: "impatient", name: "Impaciente", info: "Incomodidad ante demoras." },
+    { id: "criticism", name: "Sensible a la crítica", info: "Afectado por juicios negativos." },
+    { id: "approval", name: "Busca aprobación", info: "Valora la validación." },
+    { id: "space", name: "Necesita espacio", info: "Requiere momentos a solas." },
+    { id: "avoidConflict", name: "Evita confrontaciones", info: "Esquiva discusiones." },
+    { id: "confrontational", name: "Confrontativo", info: "Aborda conflictos de frente." },
+    { id: "analytical", name: "Analítico", info: "Descompone lógicamente situaciones." },
+    { id: "intuitive", name: "Intuitivo", info: "Confía en impresiones." },
+    { id: "spontaneous", name: "Espontáneo", info: "Poca planificación." },
+    { id: "controlling", name: "Controlador", info: "Intenta dominar el entorno." },
+    { id: "flexible", name: "Flexible", info: "Se adapta a cambios." },
+    { id: "distrustful", name: "Desconfiado", info: "Cuestiona intenciones ajenas." },
+    { id: "optimistic", name: "Optimista", info: "Anticipa lo positivo." },
+    { id: "pessimistic", name: "Pesimista", info: "Anticipa lo negativo." },
+    { id: "protective", name: "Protector", info: "Cuida a personas cercanas." },
+    { id: "adventurous", name: "Aventurero", info: "Busca nuevas vivencias." },
+    { id: "traditional", name: "Tradicional", info: "Valora la costumbre." },
+    { id: "adaptable", name: "Adaptable", info: "Modifica su conducta al entorno." },
+    { id: "persistent", name: "Persistente", info: "Persevera en objetivos." },
+    { id: "emotional", name: "Emocional", info: "Expresión emocional viva." },
+    { id: "rational", name: "Racional", info: "Prioriza el análisis y la lógica." },
+    { id: "direct", name: "Directo", info: "Comunicación clara." },
+    { id: "diplomatic", name: "Diplomático", info: "Mantiene la paz comunicativa." },
+    { id: "jealous", name: "Celoso", info: "Alerta ante posibles amenazas." },
+    { id: "humorous", name: "Bromista", info: "Utiliza el humor con frecuencia." },
+    { id: "serious", name: "Serio", info: "Mantiene un trato sobrio." },
+    { id: "leader", name: "Líder", info: "Toma iniciativa y coordina." },
+    { id: "follower", name: "Seguidor", info: "Prefiere acatar directrices." },
+    { id: "recognition", name: "Busca reconocimiento", info: "Desea notoriedad por sus logros." },
+    { id: "tolerant", name: "Tolerante", info: "Acepta la diversidad de opiniones." }
 ];
 
-
-/* =========================================================
-   STATE
-========================================================= */
-
-let people =
-    JSON.parse(
-        localStorage.getItem("personaPeople") || "[]"
-    );
-
-
+let people = JSON.parse(localStorage.getItem("personaPeople") || "[]");
 let editingId = null;
-
 let selectedA = null;
 let selectedB = null;
-
 let currentSituation = "discussion";
-
-
-let editingTraits = {
-    openness: 2,
-    conscientiousness: 2,
-    extraversion: 2,
-    agreeableness: 2,
-    neuroticism: 2
-};
-
-
+let editingTraits = { openness: 2, conscientiousness: 2, extraversion: 2, agreeableness: 2, neuroticism: 2 };
 let editingCharacteristics = {};
 
+const peopleGrid = document.getElementById("peopleGrid");
+const creator = document.getElementById("creator");
+const personName = document.getElementById("personName");
+const inventoryList = document.getElementById("inventoryList");
 
-/* =========================================================
-   DOM
-========================================================= */
-
-const peopleGrid =
-    document.getElementById("peopleGrid");
-
-const creator =
-    document.getElementById("creator");
-
-const personName =
-    document.getElementById("personName");
-
-const inventoryList =
-    document.getElementById("inventoryList");
-
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
-
-document
-    .querySelectorAll(".nav-button")
-    .forEach(button => {
-
-        button.addEventListener(
-            "click",
-            () => {
-
-                document
-                    .querySelectorAll(".nav-button")
-                    .forEach(
-                        b =>
-                        b.classList.remove("active")
-                    );
-
-
-                button.classList.add("active");
-
-
-                const view =
-                    button.dataset.view;
-
-
-                document
-                    .getElementById("compareView")
-                    .classList.toggle(
-                        "hidden",
-                        view !== "compare"
-                    );
-
-
-                document
-                    .getElementById("peopleView")
-                    .classList.toggle(
-                        "hidden",
-                        view !== "people"
-                    );
-
-            }
-        );
-
+/* NAVEGACIÓN */
+document.querySelectorAll(".nav-button").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".nav-button").forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+        const view = button.dataset.view;
+        document.getElementById("compareView").classList.toggle("hidden", view !== "compare");
+        document.getElementById("peopleView").classList.toggle("hidden", view !== "people");
     });
+});
 
-
-/* =========================================================
-   CREATOR LEVELS
-========================================================= */
-
-document
-    .querySelectorAll(".level-buttons")
-    .forEach(container => {
-
-        const trait =
-            container.dataset.level;
-
-
-        LEVELS.forEach(
-            (level, index) => {
-
-                const button =
-                    document.createElement("button");
-
-
-                button.className =
-                    "level-button";
-
-
-                if (
-                    index === 2
-                ) {
-
-                    button.classList.add(
-                        "active"
-                    );
-
-                }
-
-
-                button.textContent =
-                    level;
-
-
-                button.addEventListener(
-                    "click",
-                    () => {
-
-                        editingTraits[trait] =
-                            index;
-
-
-                        updateTraitUI(
-                            trait
-                        );
-
-                    }
-                );
-
-
-                container.appendChild(
-                    button
-                );
-
-            }
-        );
-
+/* NIVELES CREADOR */
+document.querySelectorAll(".level-buttons").forEach(container => {
+    const trait = container.dataset.level;
+    LEVELS.forEach((level, index) => {
+        const button = document.createElement("button");
+        button.className = "level-button";
+        if (index === 2) button.classList.add("active");
+        button.textContent = level;
+        button.addEventListener("click", () => {
+            editingTraits[trait] = index;
+            updateTraitUI(trait);
+        });
+        container.appendChild(button);
     });
-
+});
 
 function updateTraitUI(trait) {
-
-    const row =
-        document.querySelector(
-            `.level-row[data-trait="${trait}"]`
-        );
-
-
-    const buttons =
-        row.querySelectorAll(
-            ".level-button"
-        );
-
-
-    buttons.forEach(
-        (button, index) => {
-
-            button.classList.toggle(
-                "active",
-                index === editingTraits[trait]
-            );
-
-        }
-    );
-
-
-    row
-        .querySelector(
-            `[data-current="${trait}"]`
-        )
-        .textContent =
-        LEVELS[editingTraits[trait]];
-
+    const row = document.querySelector(`.level-row[data-trait="${trait}"]`);
+    const buttons = row.querySelectorAll(".level-button");
+    buttons.forEach((b, idx) => b.classList.toggle("active", idx === editingTraits[trait]));
+    row.querySelector(`[data-current="${trait}"]`).textContent = LEVELS[editingTraits[trait]];
 }
-
-
-/* =========================================================
-   CHARACTERISTICS UI
-========================================================= */
 
 function buildCharacteristics() {
-
-    const grid =
-        document.getElementById(
-            "characteristicGrid"
-        );
-
-
+    const grid = document.getElementById("characteristicGrid");
     grid.innerHTML = "";
-
-
-    CHARACTERISTICS.forEach(
-        characteristic => {
-
-            if (
-                editingCharacteristics[
-                    characteristic.id
-                ] === undefined
-            ) {
-
-                editingCharacteristics[
-                    characteristic.id
-                ] = 0;
-
-            }
-
-
-            const wrapper =
-                document.createElement("div");
-
-
-            wrapper.className =
-                "characteristic";
-
-
-            const name =
-                document.createElement("div");
-
-
-            name.className =
-                "characteristic-name";
-
-
-            name.innerHTML = `
-                ${characteristic.name}
-
-                <button
-                    class="info-button small-info"
-                    data-info-title="${characteristic.name}"
-                    data-info="${characteristic.info}">
-                    i
-                </button>
-            `;
-
-
-            const levels =
-                document.createElement("div");
-
-
-            levels.className =
-                "mini-levels";
-
-
-            for (
-                let i = 0;
-                i < 5;
-                i++
-            ) {
-
-                const level =
-                    document.createElement("button");
-
-
-                level.className =
-                    "mini-level";
-
-
-                if (
-                    i ===
-                    editingCharacteristics[
-                        characteristic.id
-                    ]
-                ) {
-
-                    level.classList.add(
-                        "active"
-                    );
-
-                }
-
-
-                level.title =
-                    LEVELS[i];
-
-
-                level.addEventListener(
-                    "click",
-                    () => {
-
-                        editingCharacteristics[
-                            characteristic.id
-                        ] = i;
-
-
-                        buildCharacteristics();
-
-                    }
-                );
-
-
-                levels.appendChild(
-                    level
-                );
-
-            }
-
-
-            wrapper.appendChild(
-                name
-            );
-
-            wrapper.appendChild(
-                levels
-            );
-
-
-            grid.appendChild(
-                wrapper
-            );
-
+    CHARACTERISTICS.forEach(c => {
+        if (editingCharacteristics[c.id] === undefined) editingCharacteristics[c.id] = 0;
+        const wrapper = document.createElement("div");
+        wrapper.className = "characteristic";
+        
+        const name = document.createElement("div");
+        name.className = "characteristic-name";
+        name.innerHTML = `${c.name} <button class="info-button small-info" data-info-title="${c.name}" data-info="${c.info}">i</button>`;
+        
+        const levels = document.createElement("div");
+        levels.className = "mini-levels";
+        for (let i = 0; i < 5; i++) {
+            const lvl = document.createElement("button");
+            lvl.className = "mini-level";
+            if (i === editingCharacteristics[c.id]) lvl.classList.add("active");
+            lvl.title = LEVELS[i];
+            lvl.addEventListener("click", () => {
+                editingCharacteristics[c.id] = i;
+                buildCharacteristics();
+            });
+            levels.appendChild(lvl);
         }
-    );
-
-
+        wrapper.appendChild(name);
+        wrapper.appendChild(levels);
+        grid.appendChild(wrapper);
+    });
     attachInfoButtons();
-
 }
-
-
-/* =========================================================
-   INFO POPUPS
-========================================================= */
 
 function attachInfoButtons() {
-
-    document
-        .querySelectorAll(".info-button")
-        .forEach(button => {
-
-            button.onclick = event => {
-
-                event.stopPropagation();
-
-
-                document
-                    .querySelectorAll(
-                        ".info-popup"
-                    )
-                    .forEach(
-                        p => p.remove()
-                    );
-
-
-                const popup =
-                    document.createElement(
-                        "div"
-                    );
-
-
-                popup.className =
-                    "info-popup";
-
-
-                popup.innerHTML = `
-                    <strong>
-                        ${button.dataset.infoTitle}
-                    </strong>
-
-                    ${button.dataset.info}
-                `;
-
-
-                document.body.appendChild(
-                    popup
-                );
-
-
-                const rect =
-                    button.getBoundingClientRect();
-
-
-                let left =
-                    rect.left;
-
-
-                let top =
-                    rect.bottom + 8;
-
-
-                if (
-                    left + 320 >
-                    window.innerWidth
-                ) {
-
-                    left =
-                        window.innerWidth - 335;
-
-                }
-
-
-                if (
-                    top + 150 >
-                    window.innerHeight
-                ) {
-
-                    top =
-                        rect.top - 150;
-
-                }
-
-
-                popup.style.left =
-                    `${Math.max(15, left)}px`;
-
-
-                popup.style.top =
-                    `${Math.max(15, top)}px`;
-
-
-                setTimeout(
-                    () => {
-
-                        document.addEventListener(
-                            "click",
-                            function closeInfo() {
-
-                                popup.remove();
-
-                                document.removeEventListener(
-                                    "click",
-                                    closeInfo
-                                );
-
-                            },
-                            { once: true }
-                        );
-
-                    }
-                );
-
-            };
-
-        });
-
+    document.querySelectorAll(".info-button").forEach(btn => {
+        btn.onclick = e => {
+            e.stopPropagation();
+            document.querySelectorAll(".info-popup").forEach(p => p.remove());
+            const popup = document.createElement("div");
+            popup.className = "info-popup";
+            popup.innerHTML = `<strong>${btn.dataset.infoTitle}</strong>${btn.dataset.info}`;
+            document.body.appendChild(popup);
+            const rect = btn.getBoundingClientRect();
+            let left = Math.max(15, Math.min(rect.left, window.innerWidth - 335));
+            let top = Math.max(15, Math.min(rect.bottom + 8, window.innerHeight - 150));
+            popup.style.left = `${left}px`;
+            popup.style.top = `${top}px`;
+            setTimeout(() => {
+                document.addEventListener("click", function close() {
+                    popup.remove();
+                    document.removeEventListener("click", close);
+                }, { once: true });
+            });
+        };
+    });
 }
 
-
-/* =========================================================
-   CREATE
-========================================================= */
-
-document
-    .getElementById("newPersonButton")
-    .addEventListener(
-        "click",
-        () => {
-
-            openCreator();
-
-        }
-    );
-
+document.getElementById("newPersonButton").addEventListener("click", () => openCreator());
 
 function openCreator(person = null) {
-
-    creator.classList.remove(
-        "hidden"
-    );
-
-
-    editingId =
-        person
-            ? person.id
-            : null;
-
-
-    document
-        .getElementById("creatorTitle")
-        .textContent =
-        person
-            ? "Editar persona"
-            : "Crear persona";
-
-
-    personName.value =
-        person
-            ? person.name
-            : "";
-
-
-    editingTraits = person
-        ? { ...person.traits }
-        : {
-            openness: 2,
-            conscientiousness: 2,
-            extraversion: 2,
-            agreeableness: 2,
-            neuroticism: 2
-        };
-
-
-    editingCharacteristics =
-        person
-            ? { ...person.characteristics }
-            : {};
-
-
-    document
-        .querySelectorAll(
-            'input[name="attachment"]'
-        )
-        .forEach(
-            input => {
-
-                input.checked =
-                    input.value ===
-                    (
-                        person
-                            ? person.attachment
-                            : "Seguro"
-                    );
-
-            }
-        );
-
-
-    TRAITS.forEach(
-        updateTraitUI
-    );
-
-
-    buildCharacteristics();
-
-
-    creator.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+    creator.classList.remove("hidden");
+    editingId = person ? person.id : null;
+    document.getElementById("creatorTitle").textContent = person ? "Editar persona" : "Crear persona";
+    personName.value = person ? person.name : "";
+    editingTraits = person ? { ...person.traits } : { openness: 2, conscientiousness: 2, extraversion: 2, agreeableness: 2, neuroticism: 2 };
+    editingCharacteristics = person ? { ...person.characteristics } : {};
+    document.querySelectorAll('input[name="attachment"]').forEach(inp => {
+        inp.checked = inp.value === (person ? person.attachment : "Seguro");
     });
-
+    TRAITS.forEach(updateTraitUI);
+    buildCharacteristics();
+    creator.scrollIntoView({ behavior: "smooth", block: "start" });
 }
-
-
-/* =========================================================
-   CLOSE CREATOR
-========================================================= */
 
 function closeCreator() {
-
-    creator.classList.add(
-        "hidden"
-    );
-
+    creator.classList.add("hidden");
     editingId = null;
-
 }
+document.getElementById("closeCreator").addEventListener("click", closeCreator);
+document.getElementById("cancelPerson").addEventListener("click", closeCreator);
 
-
-document
-    .getElementById("closeCreator")
-    .addEventListener(
-        "click",
-        closeCreator
-    );
-
-
-document
-    .getElementById("cancelPerson")
-    .addEventListener(
-        "click",
-        closeCreator
-    );
-
-
-/* =========================================================
-   SAVE PERSON
-========================================================= */
-
-document
-    .getElementById("savePerson")
-    .addEventListener(
-        "click",
-        () => {
-
-            const name =
-                personName.value.trim();
-
-
-            if (!name) {
-
-                personName.focus();
-
-                return;
-
-            }
-
-
-            const attachment =
-                document
-                    .querySelector(
-                        'input[name="attachment"]:checked'
-                    )
-                    .value;
-
-
-            const person = {
-
-                id:
-                    editingId ||
-                    Date.now(),
-
-                name,
-
-                attachment,
-
-                traits:
-                    { ...editingTraits },
-
-                characteristics:
-                    { ...editingCharacteristics }
-
-            };
-
-
-            if (editingId) {
-
-                const index =
-                    people.findIndex(
-                        p =>
-                        p.id === editingId
-                    );
-
-
-                if (index !== -1) {
-
-                    people[index] =
-                        person;
-
-                }
-
-            } else {
-
-                people.push(
-                    person
-                );
-
-            }
-
-
-            savePeople();
-
-            renderPeople();
-
-            renderInventory();
-
-            closeCreator();
-
-        }
-    );
-
-
-/* =========================================================
-   STORAGE
-========================================================= */
+document.getElementById("savePerson").addEventListener("click", () => {
+    const name = personName.value.trim();
+    if (!name) return personName.focus();
+    const attachment = document.querySelector('input[name="attachment"]:checked').value;
+    const person = {
+        id: editingId || Date.now(),
+        name,
+        attachment,
+        traits: { ...editingTraits },
+        characteristics: { ...editingCharacteristics }
+    };
+    if (editingId) {
+        const idx = people.findIndex(p => p.id === editingId);
+        if (idx !== -1) people[idx] = person;
+    } else {
+        people.push(person);
+    }
+    savePeople();
+    renderPeople();
+    renderInventory();
+    closeCreator();
+});
 
 function savePeople() {
-
-    localStorage.setItem(
-        "personaPeople",
-        JSON.stringify(people)
-    );
-
+    localStorage.setItem("personaPeople", JSON.stringify(people));
 }
-
-
-/* =========================================================
-   RENDER PEOPLE
-========================================================= */
 
 function renderPeople() {
-
     peopleGrid.innerHTML = "";
-
-
-    if (
-        people.length === 0
-    ) {
-
-        peopleGrid.innerHTML = `
-
-            <div class="empty">
-
-                Todavía no creaste ninguna persona.
-
-                <br><br>
-
-                Creá una para empezar a experimentar.
-
-            </div>
-
-        `;
-
+    if (people.length === 0) {
+        peopleGrid.innerHTML = `<div class="empty">Todavía no creaste ninguna persona.<br><br>Creá una para empezar.</div>`;
         return;
-
     }
-
-
-    people.forEach(
-        (person, index) => {
-
-            const card =
-                document.createElement("div");
-
-
-            card.className =
-                "person-card";
-
-
-            card.draggable = true;
-
-
-            card.dataset.id =
-                person.id;
-
-
-            const color =
-                getPersonColor(person);
-
-
-            const tags =
-                getActiveCharacteristics(
-                    person
-                )
-                .slice(0, 5)
-                .map(
-                    item =>
-                    `<span class="person-tag">
-                        ${item.name}
-                    </span>`
-                )
-                .join("");
-
-
-            card.innerHTML = `
-
-                <div
-                    class="person-accent"
-                    style="background:${color}">
-                </div>
-
-                <div class="person-index">
-                    PERSONA ${String(index + 1).padStart(2,"0")}
-                </div>
-
-                <div class="person-name">
-                    ${escapeHTML(person.name)}
-                </div>
-
-                <div class="person-attachment">
-                    Apego ${person.attachment}
-                </div>
-
-                <div class="person-tags">
-                    ${tags}
-                </div>
-
-                <div class="card-actions">
-
-                    <button
-                        class="card-action edit-card">
-                        ✎
-                    </button>
-
-                    <button
-                        class="card-action delete-card">
-                        ×
-                    </button>
-
-                </div>
-
-            `;
-
-
-            card.addEventListener(
-                "dragstart",
-                event => {
-
-                    event.dataTransfer.setData(
-                        "personId",
-                        String(person.id)
-                    );
-
-
-                    card.classList.add(
-                        "dragging"
-                    );
-
-                }
-            );
-
-
-            card.addEventListener(
-                "dragend",
-                () => {
-
-                    card.classList.remove(
-                        "dragging"
-                    );
-
-                }
-            );
-
-
-            card
-                .querySelector(".edit-card")
-                .addEventListener(
-                    "click",
-                    event => {
-
-                        event.stopPropagation();
-
-                        openCreator(
-                            person
-                        );
-
-                    }
-                );
-
-
-            card
-                .querySelector(".delete-card")
-                .addEventListener(
-                    "click",
-                    event => {
-
-                        event.stopPropagation();
-
-
-                        people =
-                            people.filter(
-                                p =>
-                                p.id !==
-                                person.id
-                            );
-
-
-                        if (
-                            selectedA?.id ===
-                            person.id
-                        ) {
-
-                            selectedA = null;
-                            resetZone(dropA);
-
-                        }
-
-
-                        if (
-                            selectedB?.id ===
-                            person.id
-                        ) {
-
-                            selectedB = null;
-                            resetZone(dropB);
-
-                        }
-
-
-                        savePeople();
-
-                        renderPeople();
-
-                        renderInventory();
-
-                        updateResult();
-
-                    }
-                );
-
-
-            peopleGrid.appendChild(
-                card
-            );
-
-        }
-    );
-
+    people.forEach((person, index) => {
+        const card = document.createElement("div");
+        card.className = "person-card";
+        card.draggable = true;
+        const color = getPersonColor(person);
+        const tags = getActiveCharacteristics(person).slice(0, 5).map(item => `<span class="person-tag">${item.name}</span>`).join("");
+        card.innerHTML = `
+            <div class="person-accent" style="background:${color}"></div>
+            <div class="person-index">PERSONA ${String(index + 1).padStart(2,"0")}</div>
+            <div class="person-name">${escapeHTML(person.name)}</div>
+            <div class="person-attachment">Apego ${person.attachment}</div>
+            <div class="person-tags">${tags}</div>
+            <div class="card-actions">
+                <button class="card-action edit-card">✎</button>
+                <button class="card-action delete-card">×</button>
+            </div>
+        `;
+        card.addEventListener("dragstart", e => {
+            e.dataTransfer.setData("personId", String(person.id));
+            card.classList.add("dragging");
+        });
+        card.addEventListener("dragend", () => card.classList.remove("dragging"));
+        
+        /* HACER CLIC PARA ASIGNAR EN MÓVIL O ESCRITORIO */
+        card.addEventListener("click", () => openMobileSelector(person.id));
+        
+        card.querySelector(".edit-card").addEventListener("click", e => {
+            e.stopPropagation();
+            openCreator(person);
+        });
+        card.querySelector(".delete-card").addEventListener("click", e => {
+            e.stopPropagation();
+            deletePerson(person.id);
+        });
+        peopleGrid.appendChild(card);
+    });
 }
 
-
-/* =========================================================
-   INVENTORY
-========================================================= */
+function deletePerson(id) {
+    people = people.filter(p => p.id !== id);
+    if (selectedA && selectedA.id === id) selectedA = null;
+    if (selectedB && selectedB.id === id) selectedB = null;
+    savePeople();
+    renderPeople();
+    renderInventory();
+    renderSlots();
+    updateResult();
+}
 
 function renderInventory() {
-
     inventoryList.innerHTML = "";
-
-
-    if (
-        people.length === 0
-    ) {
-
-        inventoryList.innerHTML = `
-
-            <span
-                style="
-                color:#555560;
-                font-size:10px;
-                ">
-
-                Creá personas desde la pestaña
-                "Personas".
-
-            </span>
-
-        `;
-
+    if (people.length === 0) {
+        inventoryList.innerHTML = `<span style="color:#555560; font-size:10px;">Creá personas desde la pestaña "Personas".</span>`;
         return;
-
     }
-
-
-    people.forEach(
-        person => {
-
-            const item =
-                document.createElement(
-                    "div"
-                );
-
-
-            item.className =
-                "inventory-card";
-
-
-            item.draggable = true;
-
-
-            item.textContent =
-                person.name;
-
-
-            item.addEventListener(
-                "dragstart",
-                event => {
-
-                    event.dataTransfer.setData(
-                        "personId",
-                        String(person.id)
-                    );
-
-                }
-            );
-
-
-            inventoryList.appendChild(
-                item
-            );
-
-        }
-    );
-
+    people.forEach(person => {
+        const item = document.createElement("div");
+        item.className = "inventory-card";
+        item.draggable = true;
+        item.textContent = person.name;
+        item.addEventListener("dragstart", e => e.dataTransfer.setData("personId", String(person.id)));
+        item.addEventListener("click", () => openMobileSelector(person.id));
+        inventoryList.appendChild(item);
+    });
 }
 
+/* DIÁLOGO/MODAL SELECCIONAR SIN ARRASTRAR */
+function openMobileSelector(personId) {
+    const person = people.find(p => p.id === personId);
+    if (!person) return;
+    
+    const overlay = document.createElement("div");
+    overlay.className = "mobile-selector-overlay";
+    overlay.innerHTML = `
+        <div class="mobile-selector-modal">
+            <h3>${escapeHTML(person.name)}</h3>
+            <p>¿En qué posición deseas colocar esta persona?</p>
+            <div class="mobile-selector-options">
+                <button class="mobile-selector-btn" id="selectForA">Asignar a Persona A</button>
+                <button class="mobile-selector-btn" id="selectForB">Asignar a Persona B</button>
+                <button class="mobile-selector-btn" style="background:transparent; border:none; color:var(--muted);" id="cancelMobile">Cancelar</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(overlay);
 
-/* =========================================================
-   COLORS
-========================================================= */
-
-function getPersonColor(person) {
-
-    const colors = {
-
-        "Seguro":
-            "var(--green)",
-
-        "Ansioso":
-            "var(--purple)",
-
-        "Evitativo":
-            "var(--blue)",
-
-        "Temeroso-evitativo":
-            "var(--red)"
-
+    overlay.querySelector("#selectForA").onclick = () => {
+        selectPerson("A", personId);
+        overlay.remove();
     };
-
-
-    return colors[
-        person.attachment
-    ] || "var(--orange)";
-
+    overlay.querySelector("#selectForB").onclick = () => {
+        selectPerson("B", personId);
+        overlay.remove();
+    };
+    overlay.querySelector("#cancelMobile").onclick = () => overlay.remove();
+    overlay.onclick = e => { if (e.target === overlay) overlay.remove(); };
 }
 
+/* DROP ZONES */
+document.querySelectorAll(".drop-zone").forEach(zone => {
+    zone.addEventListener("dragover", e => {
+        e.preventDefault();
+        zone.classList.add("drag-over");
+    });
+    zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+    zone.addEventListener("drop", e => {
+        e.preventDefault();
+        zone.classList.remove("drag-over");
+        const id = Number(e.dataTransfer.getData("personId"));
+        selectPerson(zone.dataset.slot, id);
+    });
+});
 
-/* =========================================================
-   DRAG & DROP
-========================================================= */
+function selectPerson(slot, id) {
+    const person = people.find(p => p.id === id);
+    if (!person) return;
+    if (slot === "A") selectedA = person;
+    if (slot === "B") selectedB = person;
+    renderSlots();
+    updateResult();
+}
 
-const dropA =
-    document.getElementById(
-        "dropA"
-    );
+function renderSlots() {
+    renderSlot("dropA", selectedA, "A");
+    renderSlot("dropB", selectedB, "B");
+}
 
-
-const dropB =
-    document.getElementById(
-        "dropB"
-    );
-
-
-[dropA, dropB].forEach(
-    zone => {
-
-        zone.addEventListener(
-            "dragover",
-            event => {
-
-                event.preventDefault();
-
-                zone.classList.add(
-                    "drag-over"
-                );
-
-            }
-        );
-
-
-        zone.addEventListener(
-            "dragleave",
-            () => {
-
-                zone.classList.remove(
-                    "drag-over"
-                );
-
-            }
-        );
-
-
-        zone.addEventListener(
-            "drop",
-            event => {
-
-                event.preventDefault();
-
-                zone.classList.remove(
-                    "drag-over"
-                );
-
-
-                const id =
-                    Number(
-                        event.dataTransfer
-                            .getData("personId")
-                    );
-
-
-                const person =
-                    people.find(
-                        p =>
-                        p.id === id
-                    );
-
-
-                if (!person)
-                    return;
-
-
-                if (
-                    zone.dataset.slot === "A"
-                ) {
-
-                    selectedA =
-                        person;
-
-                } else {
-
-                    selectedB =
-                        person;
-
-                }
-
-
-                renderSelected(
-                    zone,
-                    person
-                );
-
-
-                updateResult();
-
-            }
-        );
-
+function renderSlot(elementId, person, slot) {
+    const el = document.getElementById(elementId);
+    if (!person) {
+        el.innerHTML = `
+            <div class="placeholder">
+                <strong>PERSONA ${slot}</strong>
+                Arrastrá o tocá una persona
+            </div>
+        `;
+        return;
     }
-);
-
-
-/* =========================================================
-   SELECTED
-========================================================= */
-
-function renderSelected(
-    zone,
-    person
-) {
-
-    const color =
-        getPersonColor(person);
-
-
-    const tags =
-        getActiveCharacteristics(
-            person
-        )
-        .slice(0, 6)
-        .map(
-            item =>
-            `<span class="person-tag">
-                ${item.name}
-            </span>`
-        )
-        .join("");
-
-
-    zone.innerHTML = `
-
+    const color = getPersonColor(person);
+    const tags = getActiveCharacteristics(person).slice(0, 4).map(item => `<span class="person-tag">${item.name}</span>`).join("");
+    el.innerHTML = `
         <div class="selected">
-
-            <button
-                class="selected-remove">
-                ×
-            </button>
-
-            <div
-                class="selected-dot"
-                style="background:${color}">
-            </div>
-
-            <h2>
-                ${escapeHTML(person.name)}
-            </h2>
-
-            <p>
-                Apego ${person.attachment}
-            </p>
-
-            <div class="selected-tags">
-                ${tags}
-            </div>
-
+            <button class="selected-remove" data-slot="${slot}">×</button>
+            <div class="selected-dot" style="background:${color}"></div>
+            <h2>${escapeHTML(person.name)}</h2>
+            <p>Apego ${person.attachment}</p>
+            <div class="selected-tags">${tags}</div>
         </div>
-
     `;
-
-
-    zone
-        .querySelector(
-            ".selected-remove"
-        )
-        .addEventListener(
-            "click",
-            event => {
-
-                event.stopPropagation();
-
-
-                if (
-                    zone.dataset.slot === "A"
-                ) {
-
-                    selectedA = null;
-
-                } else {
-
-                    selectedB = null;
-
-                }
-
-
-                resetZone(
-                    zone
-                );
-
-
-                updateResult();
-
-            }
-        );
-
+    el.querySelector(".selected-remove").addEventListener("click", e => {
+        e.stopPropagation();
+        if (slot === "A") selectedA = null;
+        if (slot === "B") selectedB = null;
+        renderSlots();
+        updateResult();
+    });
 }
 
-
-function resetZone(zone) {
-
-    const label =
-        zone.dataset.slot === "A"
-            ? "PERSONA A"
-            : "PERSONA B";
-
-
-    zone.innerHTML = `
-
-        <div class="placeholder">
-
-            <strong>
-                ${label}
-            </strong>
-
-            Arrastrá una persona aquí
-
-        </div>
-
-    `;
-
-}
-
+/* SITUACIONES */
+document.querySelectorAll(".situation").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".situation").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        currentSituation = btn.dataset.situation;
+        updateResult();
+    });
+});
 
 /* =========================================================
-   SITUATIONS
-========================================================= */
-
-document
-    .querySelectorAll(".situation")
-    .forEach(
-        button => {
-
-            button.addEventListener(
-                "click",
-                () => {
-
-                    document
-                        .querySelectorAll(
-                            ".situation"
-                        )
-                        .forEach(
-                            b =>
-                            b.classList.remove(
-                                "active"
-                            )
-                        );
-
-
-                    button.classList.add(
-                        "active"
-                    );
-
-
-                    currentSituation =
-                        button.dataset.situation;
-
-
-                    updateResult();
-
-                }
-            );
-
-        }
-    );
-
-
-/* =========================================================
-   CHARACTERISTIC HELPERS
-========================================================= */
-
-function getActiveCharacteristics(
-    person
-) {
-
-    return CHARACTERISTICS
-        .filter(
-            characteristic =>
-                (
-                    person.characteristics?.[
-                        characteristic.id
-                    ] ?? 0
-                ) > 0
-        )
-        .sort(
-            (a, b) =>
-                (
-                    person.characteristics[b.id] || 0
-                ) -
-                (
-                    person.characteristics[a.id] || 0
-                )
-        );
-
-}
-
-
-/* =========================================================
-   REACTION ENGINE
-========================================================= */
-
-function getReaction(
-    person,
-    situation
-) {
-
-    const reactions = [];
-
-    const t =
-        person.traits;
-
-    const c =
-        person.characteristics || {};
-
-    const attachment =
-        person.attachment;
-
-
-    const add =
-        (text, condition = true) => {
-
-            if (
-                condition &&
-                !reactions.includes(text)
-            ) {
-
-                reactions.push(text);
-
-            }
-
-        };
-
-
-    /* =====================================================
-       ATTACHMENT
-    ===================================================== */
-
-    if (
-        attachment === "Ansioso"
-    ) {
-
-        add(
-            "Puede buscar señales de seguridad o confirmación.",
-            [
-                "discussion",
-                "message",
-                "space",
-                "jealousy"
-            ].includes(situation)
-        );
-
-
-        add(
-            "Puede prestar mucha atención a los cambios en la disponibilidad de la otra persona.",
-            true
-        );
-
-    }
-
-
-    if (
-        attachment === "Evitativo"
-    ) {
-
-        add(
-            "Puede necesitar distancia para procesar lo ocurrido.",
-            [
-                "discussion",
-                "space",
-                "jealousy"
-            ].includes(situation)
-        );
-
-
-        add(
-            "Puede sentirse incómodo ante una demanda emocional intensa.",
-            [
-                "discussion",
-                "affection"
-            ].includes(situation)
-        );
-
-    }
-
-
-    if (
-        attachment === "Temeroso-evitativo"
-    ) {
-
-        add(
-            "Puede experimentar simultáneamente deseo de cercanía y necesidad de protegerse.",
-            true
-        );
-
-
-        add(
-            "Puede alternar entre acercarse y retirarse cuando aumenta la tensión.",
-            [
-                "discussion",
-                "jealousy",
-                "space"
-            ].includes(situation)
-        );
-
-    }
-
-
-    if (
-        attachment === "Seguro"
-    ) {
-
-        add(
-            "Puede intentar comprender la situación sin asumir inmediatamente que existe un rechazo.",
-            true
-        );
-
-
-        add(
-            "Puede comunicar necesidades y límites de manera relativamente directa.",
-            [
-                "discussion",
-                "space"
-            ].includes(situation)
-        );
-
-    }
-
-
-    /* =====================================================
-       BIG FIVE
-    ===================================================== */
-
-    if (
-        t.extraversion >= 4
-    ) {
-
-        add(
-            "Tiende a procesar la situación mediante interacción y comunicación."
-        );
-
-    }
-
-
-    if (
-        t.extraversion <= 1
-    ) {
-
-        add(
-            "Puede preferir procesar lo ocurrido de forma privada antes de hablar."
-        );
-
-    }
-
-
-    if (
-        t.neuroticism >= 4
-    ) {
-
-        add(
-            "Puede experimentar la situación con una intensidad emocional elevada."
-        );
-
-    }
-
-
-    if (
-        t.neuroticism <= 1
-    ) {
-
-        add(
-            "Puede mantener una respuesta emocional relativamente estable ante la presión."
-        );
-
-    }
-
-
-    if (
-        t.openness >= 4
-    ) {
-
-        add(
-            "Puede considerar interpretaciones o soluciones alternativas."
-        );
-
-    }
-
-
-    if (
-        t.conscientiousness >= 4
-    ) {
-
-        add(
-            "Puede buscar una respuesta estructurada y concreta."
-        );
-
-    }
-
-
-    if (
-        t.agreeableness >= 4
-    ) {
-
-        add(
-            "Puede intentar reducir la tensión y preservar la cooperación."
-        );
-
-    }
-
-
-    /* =====================================================
-       CHARACTERISTICS
-    ===================================================== */
-
-    const has =
-        (id, minimum = 1) =>
-            (c[id] || 0) >= minimum;
-
-
-    add(
-        "Puede expresar con claridad lo que necesita.",
-        has("assertive", 3)
-    );
-
-
-    add(
-        "Puede sentirse especialmente afectado por comentarios negativos.",
-        has("criticism", 3) &&
-        situation === "criticism"
-    );
-
-
-    add(
-        "Puede buscar confirmación de que la relación continúa siendo positiva.",
-        has("approval", 3) &&
-        [
-            "message",
-            "discussion",
-            "jealousy"
-        ].includes(situation)
-    );
-
-
-    add(
-        "Puede necesitar un período de autonomía antes de continuar.",
-        has("space", 3)
-    );
-
-
-    add(
-        "Puede intentar evitar que el desacuerdo escale.",
-        has("avoidConflict", 3) &&
-        situation === "discussion"
-    );
-
-
-    add(
-        "Puede abordar el desacuerdo directamente.",
-        has("confrontational", 3) &&
-        situation === "discussion"
-    );
-
-
-    add(
-        "Puede analizar cuidadosamente las causas antes de responder.",
-        has("analytical", 3)
-    );
-
-
-    add(
-        "Puede reaccionar rápidamente antes de analizar completamente la situación.",
-        has("impulsive", 3)
-    );
-
-
-    add(
-        "Puede intentar encontrar una solución original.",
-        has("creative", 3) &&
-        [
-            "failure",
-            "change",
-            "team"
-        ].includes(situation)
-    );
-
-
-    add(
-        "Puede intentar resolver el problema por cuenta propia.",
-        has("independent", 3)
-    );
-
-
-    add(
-        "Puede intentar mantener la cooperación.",
-        has("cooperative", 3) &&
-        [
-            "discussion",
-            "team"
-        ].includes(situation)
-    );
-
-
-    add(
-        "Puede prestar especial atención a posibles señales de amenaza para la relación.",
-        has("jealous", 3) &&
-        situation === "jealousy"
-    );
-
-
-    add(
-        "Puede intentar utilizar humor para reducir la tensión.",
-        has("humorous", 3) &&
-        situation === "discussion"
-    );
-
-
-    add(
-        "Puede intentar mantener una postura flexible.",
-        has("flexible", 3) &&
-        [
-            "change",
-            "team"
-        ].includes(situation)
-    );
-
-
-    add(
-        "Puede perseverar aunque la situación resulte frustrante.",
-        has("persistent", 3) &&
-        [
-            "failure",
-            "team"
-        ].includes(situation)
-    );
-
-
-    add(
-        "Puede interpretar la situación desde una perspectiva más positiva.",
-        has("optimistic", 3)
-    );
-
-
-    add(
-        "Puede anticipar posibles dificultades.",
-        has("pessimistic", 3)
-    );
-
-
-    add(
-        "Puede intentar tomar el control de la situación.",
-        has("controlling", 3)
-    );
-
-
-    add(
-        "Puede priorizar el análisis lógico sobre la respuesta emocional inmediata.",
-        has("rational", 3)
-    );
-
-
-    add(
-        "Puede prestar especial atención al estado emocional de la otra persona.",
-        has("empathetic", 3)
-    );
-
-
-    add(
-        "Puede tolerar diferencias sin intentar cambiarlas inmediatamente.",
-        has("tolerant", 3)
-    );
-
-
-    if (
-        reactions.length === 0
-    ) {
-
-        add(
-            "Su respuesta dependerá principalmente de cómo interprete la situación y del contexto de la relación."
-        );
-
-    }
-
-
-    return reactions.slice(
-        0,
-        6
-    );
-
-}
-
-
-/* =========================================================
-   DYNAMIC ENGINE
-========================================================= */
-
-function generateDynamic(
-    a,
-    b,
-    situation
-) {
-
-    let text = "";
-
-    let tension = "";
-
-
-    const anxiousAvoidant =
-        (
-            a.attachment === "Ansioso" &&
-            b.attachment === "Evitativo"
-        ) ||
-        (
-            a.attachment === "Evitativo" &&
-            b.attachment === "Ansioso"
-        );
-
-
-    if (
-        anxiousAvoidant &&
-        [
-            "discussion",
-            "message",
-            "space"
-        ].includes(situation)
-    ) {
-
-        text =
-            "Puede aparecer una dinámica de acercamiento y distancia. La persona con mayor tendencia ansiosa puede buscar más contacto o claridad, mientras la persona evitativa puede responder tomando distancia. Esto puede hacer que cada reacción sea interpretada por la otra persona de una manera que aumente el malentendido.";
-
-        tension =
-            "La distancia puede interpretarse como rechazo, mientras la búsqueda de cercanía puede interpretarse como presión.";
-
-    }
-
-
-    else if (
-        a.attachment === "Ansioso" &&
-        b.attachment === "Ansioso"
-    ) {
-
-        text =
-            "Ambos pueden prestar mucha atención a las señales emocionales del otro. Esto puede favorecer una comunicación intensa, pero también aumentar el sobreanálisis cuando existe incertidumbre.";
-
-        tension =
-            "La preocupación de una persona puede aumentar la preocupación de la otra.";
-
-    }
-
-
-    else if (
-        a.attachment === "Evitativo" &&
-        b.attachment === "Evitativo"
-    ) {
-
-        text =
-            "Ambos pueden valorar la autonomía y necesitar tiempo para procesar los conflictos. Esto puede reducir confrontaciones inmediatas, aunque también puede dejar problemas sin hablar.";
-
-        tension =
-            "Ambos pueden esperar que sea la otra persona quien inicie la conversación.";
-
-    }
-
-
-    else {
-
-        text =
-            "La interacción puede depender de cómo se combinen sus necesidades de cercanía, autonomía, comunicación y regulación emocional. Sus diferencias pueden ser complementarias o generar fricción según el contexto.";
-
-        tension =
-            "Las diferencias en la forma de interpretar y responder pueden generar malentendidos.";
-
-    }
-
-
-    /* =====================================================
-       EXTRAVERSION
-    ===================================================== */
-
-    if (
-        a.traits.extraversion >= 4 &&
-        b.traits.extraversion <= 1
-    ) {
-
-        text +=
-            " Una persona puede intentar procesar la situación hablando, mientras la otra puede preferir hacerlo internamente.";
-
-        tension +=
-            " Pueden tener ritmos de comunicación diferentes.";
-
-    }
-
-
-    if (
-        b.traits.extraversion >= 4 &&
-        a.traits.extraversion <= 1
-    ) {
-
-        text +=
-            " Una persona puede buscar interacción inmediata, mientras la otra puede necesitar tiempo antes de responder.";
-
-        tension +=
-            " La diferencia entre comunicación inmediata y procesamiento privado puede generar frustración.";
-
-    }
-
-
-    /* =====================================================
-       NEUROTICISM
-    ===================================================== */
-
-    if (
-        a.traits.neuroticism >= 4 &&
-        b.traits.neuroticism >= 4
-    ) {
-
-        text +=
-            " Ambos podrían experimentar con intensidad la incertidumbre de la situación.";
-
-        tension +=
-            " Las preocupaciones de uno podrían reforzar las del otro.";
-
-    }
-
-
-    /* =====================================================
-       ASSERTIVE + AVOID CONFLICT
-    ===================================================== */
-
-    if (
-        a.characteristics?.assertive >= 3 &&
-        b.characteristics?.avoidConflict >= 3
-    ) {
-
-        text +=
-            " La asertividad de una persona puede contrastar con la tendencia de la otra a evitar confrontaciones.";
-
-        tension +=
-            " Una puede buscar hablar directamente mientras la otra intenta reducir el enfrentamiento.";
-
-    }
-
-
-    if (
-        b.characteristics?.assertive >= 3 &&
-        a.characteristics?.avoidConflict >= 3
-    ) {
-
-        text +=
-            " La asertividad de una persona puede contrastar con la tendencia de la otra a evitar confrontaciones.";
-
-        tension +=
-            " Una puede buscar hablar directamente mientras la otra intenta reducir el enfrentamiento.";
-
-    }
-
-
-    /* =====================================================
-       CREATIVE + RESPONSIBILITY
-    ===================================================== */
-
-    if (
-        a.characteristics?.creative >= 3 &&
-        b.traits.conscientiousness >= 4
-    ) {
-
-        text +=
-            " La combinación puede ser complementaria: una persona puede generar posibilidades y la otra ayudar a estructurarlas.";
-
-    }
-
-
-    if (
-        b.characteristics?.creative >= 3 &&
-        a.traits.conscientiousness >= 4
-    ) {
-
-        text +=
-            " La combinación puede ser complementaria: una persona puede generar posibilidades y la otra ayudar a estructurarlas.";
-
-    }
-
-
-    return {
-        text,
-        tension
-    };
-
-}
-
-
-/* =========================================================
-   UPDATE RESULT
+   CÁLCULOS INTEGRALES (UTILIZA TODOS LOS ATRIBUTOS)
 ========================================================= */
 
 function updateResult() {
-
-    const result =
-        document.getElementById(
-            "result"
-        );
-
-
-    if (
-        !selectedA ||
-        !selectedB
-    ) {
-
-        result.classList.remove(
-            "visible"
-        );
-
+    const result = document.getElementById("result");
+    if (!selectedA || !selectedB) {
+        result.classList.remove("visible");
         return;
-
     }
 
-
-    const situationNames = {
-
-        discussion:
-            "Discusión",
-
-        message:
-            "Mensaje en visto",
-
-        space:
-            "Necesidad de espacio",
-
-        criticism:
-            "Crítica",
-
-        jealousy:
-            "Celos",
-
-        failure:
-            "Fracaso",
-
-        change:
-            "Cambio inesperado",
-
-        affection:
-            "Demostración de afecto",
-
-        team:
-            "Trabajo en equipo"
-
+    const titleMap = {
+        discussion: "Ante una discusión o desacuerdo",
+        message: "Ante un mensaje dejado en visto",
+        space: "Cuando una parte pide espacio",
+        criticism: "Frente a una crítica o corrección",
+        jealousy: "Ante una situación de duda o celos",
+        failure: "Frente a una frustración o fracaso",
+        change: "Ante un cambio imprevisto de planes",
+        affection: "Ante demostraciones abiertas de afecto",
+        team: "Al momento de cooperar y delegar tareas"
     };
 
+    document.getElementById("resultTitle").textContent = `${selectedA.name} y ${selectedB.name}`;
+    document.getElementById("resultSituation").textContent = titleMap[currentSituation] || "";
+    document.getElementById("dotA").style.background = getPersonColor(selectedA);
+    document.getElementById("dotB").style.background = getPersonColor(selectedB);
+    document.getElementById("reactionNameA").textContent = selectedA.name;
+    document.getElementById("reactionNameB").textContent = selectedB.name;
 
-    const reactionsA =
-        getReaction(
-            selectedA,
-            currentSituation
-        );
+    const reactionsA = getReaction(selectedA, selectedB, currentSituation);
+    const reactionsB = getReaction(selectedB, selectedA, currentSituation);
+    const dynamic = generateDynamic(selectedA, selectedB, currentSituation);
 
+    document.getElementById("reactionA").innerHTML = reactionsA.map(r => `<li>${r}</li>`).join("");
+    document.getElementById("reactionB").innerHTML = reactionsB.map(r => `<li>${r}</li>`).join("");
+    document.getElementById("dynamicText").textContent = dynamic.text;
+    document.getElementById("tensionText").textContent = " " + dynamic.tension;
 
-    const reactionsB =
-        getReaction(
-            selectedB,
-            currentSituation
-        );
-
-
-    const dynamic =
-        generateDynamic(
-            selectedA,
-            selectedB,
-            currentSituation
-        );
-
-
-    document
-        .getElementById("resultTitle")
-        .textContent =
-        `${selectedA.name} × ${selectedB.name}`;
-
-
-    document
-        .getElementById("resultSituation")
-        .textContent =
-        situationNames[
-            currentSituation
-        ];
-
-
-    document
-        .getElementById("reactionNameA")
-        .textContent =
-        selectedA.name;
-
-
-    document
-        .getElementById("reactionNameB")
-        .textContent =
-        selectedB.name;
-
-
-    document
-        .getElementById("dotA")
-        .style.background =
-        getPersonColor(
-            selectedA
-        );
-
-
-    document
-        .getElementById("dotB")
-        .style.background =
-        getPersonColor(
-            selectedB
-        );
-
-
-    document
-        .getElementById("reactionA")
-        .innerHTML =
-        reactionsA
-            .map(
-                reaction =>
-                `<li>${reaction}</li>`
-            )
-            .join("");
-
-
-    document
-        .getElementById("reactionB")
-        .innerHTML =
-        reactionsB
-            .map(
-                reaction =>
-                `<li>${reaction}</li>`
-            )
-            .join("");
-
-
-    document
-        .getElementById("dynamicText")
-        .textContent =
-        dynamic.text;
-
-
-    document
-        .getElementById("tensionText")
-        .textContent =
-        " " + dynamic.tension;
-
-
-    result.classList.remove(
-        "visible"
-    );
-
-
-    requestAnimationFrame(
-        () => {
-
-            result.classList.add(
-                "visible"
-            );
-
-        }
-    );
-
+    result.classList.remove("visible");
+    requestAnimationFrame(() => result.classList.add("visible"));
 }
 
+/* EVALUACIÓN DE TODOS LOS 43 ATRIBUTOS EXTENDIDOS DE LA PERSONA */
+function getReaction(p, other, sit) {
+    const r = [];
+    const c = p.characteristics || {};
+    const t = p.traits || {};
+    
+    // Función de apoyo para consultar nivel (0 a 4)
+    const getC = id => c[id] || 0;
 
-/* =========================================================
-   ESCAPE
-========================================================= */
+    // Apego base
+    if (p.attachment === "Ansioso") r.push("Siente inquietud interna y busca reaseguro constante.");
+    if (p.attachment === "Evitativo") r.push("Tiende a tomar distancia emocional y enfocarse en su autonomía.");
+    if (p.attachment === "Temeroso-evitativo") r.push("Experimenta ambivalencia: desea cercanía pero teme ser vulnerable.");
+    if (p.attachment === "Seguro") r.push("Mantiene una postura autorregulada y abierta a la comunicación.");
+
+    // Evaluación por Situaciones integrando rasgos Big Five y Atributos
+    if (sit === "discussion") {
+        if (getC("assertive") >= 3 || getC("confrontational") >= 3) r.push("Aborda la discusión directamente declarando su postura.");
+        if (getC("avoidConflict") >= 3 || getC("reserved") >= 3) r.push("Prefiere pausar el intercambio o evadir el enfrentamiento.");
+        if (getC("analytical") >= 3 || getC("rational") >= 3) r.push("Argumenta con datos objetivos intentando racionalizar el conflicto.");
+        if (getC("impulsive") >= 3 || getC("emotional") >= 3) r.push("Puede reaccionar con intensidad o elevación del tono emocional.");
+        if (getC("diplomatic") >= 3 || getC("tolerant") >= 3) r.push("Busca conciliar posturas y bajar la tensión del ambiente.");
+        if (t.neuroticism >= 3) r.push("Interpreta la discusión con una alta carga de amenaza o tensión.");
+    }
+
+    if (sit === "message") {
+        if (getC("criticism") >= 3 || getC("distrustful") >= 3) r.push("Cuestiona las intenciones detrás de la falta de respuesta.");
+        if (getC("approval") >= 3 || getC("jealous") >= 3) r.push("Genera especulaciones sobre la vigencia del interés del otro.");
+        if (getC("independent") >= 3 || getC("patient") >= 3) r.push("No le da mayor importancia y continúa con sus actividades.");
+        if (getC("impatient") >= 3) r.push("Siente urgencia por recibir una aclaración inmediata.");
+    }
+
+    if (sit === "space") {
+        if (getC("space") >= 3 || getC("independent") >= 3) r.push("Comprende la necesidad de distancia e incluso la valora.");
+        if (getC("protective") >= 3 || getC("cooperative") >= 3) r.push("Ofrece apoyo procurando mantener el vínculo seguro.");
+        if (getC("controlling") >= 3 || getC("pessimistic") >= 3) r.push("Siente incomodidad ante la pérdida de previsibilidad.");
+    }
+
+    if (sit === "criticism") {
+        if (getC("criticism") >= 3 || getC("perfectionist") >= 3) r.push("Recibe la observación a la defensiva o con marcada frustración.");
+        if (getC("flexible") >= 3 || getC("adaptable") >= 3 || getC("curious") >= 3) r.push("Examina la crítica para evaluar si puede aprender algo de ella.");
+        if (getC("assertive") >= 3 || getC("direct") >= 3) r.push("Aclara inmediatamente su punto de vista ante el señalamiento.");
+    }
+
+    if (sit === "jealousy") {
+        if (getC("jealous") >= 3 || getC("distrustful") >= 3) r.push("Muestra suspicacia activa y requiere validación del vínculo.");
+        if (getC("rational") >= 3 || getC("serious") >= 3) r.push("Analiza objetivamente la situación antes de juzgar.");
+        if (getC("humorous") >= 3) r.push("Usa el humor como mecanismo para quitarle tensión al momento.");
+    }
+
+    if (sit === "failure") {
+        if (getC("persistent") >= 3 || getC("optimistic") >= 3) r.push("Reencuadra la dificultad buscando alternativas para reintentarlo.");
+        if (getC("pessimistic") >= 3 || t.neuroticism >= 3) r.push("Se enfoca en los aspectos negativos o en la frustración sufrida.");
+        if (getC("creative") >= 3 || getC("spontaneous") >= 3) r.push("Ideará caminos no convencionales para resolver la situación.");
+    }
+
+    if (sit === "change") {
+        if (getC("flexible") >= 3 || getC("adventurous") >= 3) r.push("Se adapta rápidamente a la nueva dirección sin mayor estrés.");
+        if (getC("traditional") >= 3 || getC("perfectionist") >= 3 || getC("controlling") >= 3) r.push("Siente resistencia y desestabilización ante la alteración del plan.");
+    }
+
+    if (sit === "affection") {
+        if (getC("empathetic") >= 3 || getC("social") >= 3) r.push("Responde con calidez y apertura hacia la demostración.");
+        if (getC("reserved") >= 3 || getC("serious") >= 3) r.push("Puede reaccionar de forma sobria o más contenida.");
+    }
+
+    if (sit === "team") {
+        if (getC("leader") >= 3 || getC("assertive") >= 3) r.push("Tiende a coordinar la estructura y tomar la iniciativa.");
+        if (getC("follower") >= 3 || getC("cooperative") >= 3) r.push("Prefiere colaborar siguiendo la dirección establecida.");
+        if (getC("recognition") >= 3 || getC("competitive") >= 3) r.push("Procura destacar en su aporte individual.");
+    }
+
+    if (r.length === 1) {
+        r.push("Mantiene una actitud moderada adaptándose según el curso del evento.");
+    }
+
+    return r;
+}
+
+function generateDynamic(a, b, sit) {
+    const ca = a.characteristics || {};
+    const cb = b.characteristics || {};
+
+    const hasA = id => (ca[id] || 0) >= 3;
+    const hasB = id => (cb[id] || 0) >= 3;
+
+    // Choques específicos por combinación completa
+    if ((hasA("controlling") && hasB("controlling")) || (hasA("leader") && hasB("leader"))) {
+        return {
+            text: `${a.name} y ${b.name} tienen personalidades directivas o con fuerte necesidad de control.`,
+            tension: "Posible disputa por la dirección, liderazgo o la forma de resolver las cosas."
+        };
+    }
+
+    if ((hasA("avoidConflict") && hasB("avoidConflict")) || (a.attachment === "Evitativo" && b.attachment === "Evitativo")) {
+        return {
+            text: "Ambos tienden a distanciarse o evadir los temas difíciles para no generar incomodidad.",
+            tension: "Acumulación de asuntos no resueltos por falta de abordaje explícito."
+        };
+    }
+
+    if ((a.attachment === "Ansioso" && b.attachment === "Evitativo") || (b.attachment === "Ansioso" && a.attachment === "Evitativo")) {
+        return {
+            text: "Se genera un patrón de búsqueda de reaseguro por un lado y distanciamiento defensivo por el otro.",
+            tension: "Ciclo donde la insistencia de uno aumenta el retiro del otro."
+        };
+    }
+
+    if ((hasA("perfectionist") || hasA("analytical")) && (hasB("spontaneous") || hasB("impulsive"))) {
+        return {
+            text: `${a.name} aporta estructura y detalle, mientras que ${b.name} aporta espontaneidad y velocidad.`,
+            tension: "Divergencia entre la necesidad de orden/análisis y el actuar impulsivo."
+        };
+    }
+
+    if ((hasA("competitive") && hasB("competitive"))) {
+        return {
+            text: "Existe una fuerte orientación al logro en ambos perfiles que estimula el rendimiento.",
+            tension: "Riesgo de convertir el intercambio en una competencia entre partes."
+        };
+    }
+
+    if ((hasA("empathetic") || hasA("cooperative")) && (hasB("empathetic") || hasB("cooperative"))) {
+        return {
+            text: "La dinámica fluye con alta empatía, escucha mutua y disposición a construir acuerdos.",
+            tension: "Baja tensión aparente; posible postergación de posturas individuales para mantener el clima."
+        };
+    }
+
+    // Dinámica por defecto integrando estilos globales
+    return {
+        text: `${a.name} (apego ${a.attachment.toLowerCase()}) interactúa con ${b.name} (apego ${b.attachment.toLowerCase()}). La mezcla entre sus tendencias generales condicionará el acuerdo.`,
+        tension: "Diferencia de ritmos emocionales y estilo de comunicación durante la situación."
+    };
+}
+
+/* HELPERS */
+function getActiveCharacteristics(person) {
+    const list = [];
+    if (!person.characteristics) return list;
+    CHARACTERISTICS.forEach(c => {
+        const val = person.characteristics[c.id];
+        if (val && val >= 3) list.push({ name: c.name, level: val });
+    });
+    return list;
+}
+
+function getPersonColor(person) {
+    const map = {
+        "Seguro": "#36d399",
+        "Ansioso": "#ff5c70",
+        "Evitativo": "#4da6ff",
+        "Temeroso-evitativo": "#9b5cff"
+    };
+    return map[person.attachment] || "#9b5cff";
+}
 
 function escapeHTML(text) {
-
     return String(text)
-        .replace(
-            /&/g,
-            "&amp;"
-        )
-        .replace(
-            /</g,
-            "&lt;"
-        )
-        .replace(
-            />/g,
-            "&gt;"
-        )
-        .replace(
-            /"/g,
-            "&quot;"
-        )
-        .replace(
-            /'/g,
-            "&#039;"
-        );
-
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
 }
 
-
-/* =========================================================
-   INITIALIZATION
-========================================================= */
-
+/* INICIALIZACIÓN */
 renderPeople();
-
 renderInventory();
-
-buildCharacteristics();
-
 </script>
-
 </body>
 </html>
-```
