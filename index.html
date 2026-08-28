@@ -1327,7 +1327,6 @@ function renderPeople() {
         });
         card.addEventListener("dragend", () => card.classList.remove("dragging"));
         
-        /* HACER CLIC PARA ASIGNAR EN MÓVIL O ESCRITORIO */
         card.addEventListener("click", () => openMobileSelector(person.id));
         
         card.querySelector(".edit-card").addEventListener("click", e => {
@@ -1370,7 +1369,7 @@ function renderInventory() {
     });
 }
 
-/* DIÁLOGO/MODAL SELECCIONAR SIN ARRASTRAR */
+/* SELECCIÓN MÓVIL SIN ARRASTRAR */
 function openMobileSelector(personId) {
     const person = people.find(p => p.id === personId);
     if (!person) return;
@@ -1473,7 +1472,7 @@ document.querySelectorAll(".situation").forEach(btn => {
 });
 
 /* =========================================================
-   CÁLCULOS INTEGRALES (UTILIZA TODOS LOS ATRIBUTOS)
+   SISTEMA DE EVALUACIÓN DINÁMICA POR SITUACIÓN Y ATRIBUTOS
 ========================================================= */
 
 function updateResult() {
@@ -1515,80 +1514,139 @@ function updateResult() {
     requestAnimationFrame(() => result.classList.add("visible"));
 }
 
-/* EVALUACIÓN DE TODOS LOS 43 ATRIBUTOS EXTENDIDOS DE LA PERSONA */
 function getReaction(p, other, sit) {
     const r = [];
     const c = p.characteristics || {};
     const t = p.traits || {};
-    
-    // Función de apoyo para consultar nivel (0 a 4)
     const getC = id => c[id] || 0;
 
-    // Apego base
-    if (p.attachment === "Ansioso") r.push("Siente inquietud interna y busca reaseguro constante.");
-    if (p.attachment === "Evitativo") r.push("Tiende a tomar distancia emocional y enfocarse en su autonomía.");
-    if (p.attachment === "Temeroso-evitativo") r.push("Experimenta ambivalencia: desea cercanía pero teme ser vulnerable.");
-    if (p.attachment === "Seguro") r.push("Mantiene una postura autorregulada y abierta a la comunicación.");
+    /* 1. REACCIÓN DE APEGO ADAPTADA A LA SITUACIÓN */
+    const attachmentReactions = {
+        discussion: {
+            "Ansioso": "Teme que el conflicto ponga en riesgo el vínculo y busca resolverlo con urgencia.",
+            "Evitativo": "Siente saturación emocional y tiende a retirarse o cerrar la conversación.",
+            "Temeroso-evitativo": "Oscila entre la necesidad de hacerse escuchar y las ganas de aislarse para protegerse.",
+            "Seguro": "Aborda el desacuerdo con calma, priorizando el entendimiento mutuo sin sobre-reactividad."
+        },
+        message: {
+            "Ansioso": "El silencio le genera hipervigilancia y especulaciones sobre un posible rechazo.",
+            "Evitativo": "Interpreta el visto de forma neutral o como una oportunidad para mantener su distancia.",
+            "Temeroso-evitativo": "Interpreta la demora como confirmación de desinterés y se distanca defensivamente.",
+            "Seguro": "Asume motivos cotidianos para la demora sin tomarlo como algo personal."
+        },
+        space: {
+            "Ansioso": "Siente la petición como una amenaza de abandono y experimenta elevada angustia.",
+            "Evitativo": "Acepta el espacio con alivio y reafirma su necesidad de autosuficiencia.",
+            "Temeroso-evitativo": "Acepta la distancia pero le genera resentimiento e incertidumbre.",
+            "Seguro": "Respeta la necesidad de pausa entendiendo que favorece la salud de la relación."
+        },
+        criticism: {
+            "Ansioso": "Lleva la crítica al plano personal interpretándola como una falla en su valía.",
+            "Evitativo": "Minimiza la importancia del comentario para evitar mostrar vulnerabilidad.",
+            "Temeroso-evitativo": "Siente profunda herida emocional y reacciona de forma defensiva o distante.",
+            "Seguro": "Escucha el señalamiento separando el comentario de su autoconcepto."
+        },
+        jealousy: {
+            "Ansioso": "Requiere reaseguros constantes para calmar la sospecha o la inseguridad.",
+            "Evitativo": "Ignora la emoción exteriormente pero marca distancia emocional de inmediato.",
+            "Temeroso-evitativo": "Siente desconfianza intensa y reactiva sus mecanismos de autoprotección.",
+            "Seguro": "Expresa sus dudas de forma clara procurando no hacer acusaciones infundadas."
+        },
+        failure: {
+            "Ansioso": "Busca contención externa inmediata para procesar la frustración.",
+            "Evitativo": "Prefiere procesar el tropiezo en soledad sin mostrar debilidad ante otros.",
+            "Temeroso-evitativo": "Tiende a culparse en exceso o a tirar la toalla para evitar más dolor.",
+            "Seguro": "Regula la frustración reconociendo el tropiezo como parte del proceso."
+        },
+        change: {
+            "Ansioso": "La falta de previsibilidad le genera inquietud sobre cómo afectará la relación.",
+            "Evitativo": "Se adapta con frialdad enfocándose solo en lo pragmático.",
+            "Temeroso-evitativo": "Siente desconfianza ante el cambio y tiende a sospechar del contexto.",
+            "Seguro": "Fluye con la reorganización de planes con flexibilidad y temple."
+        },
+        affection: {
+            "Ansioso": "Recibe el afecto con intensidad pero requiere validación continua para sostenerlo.",
+            "Evitativo": "Siente cierta incomodidad o rigidez ante la cercanía afectiva explícita.",
+            "Temeroso-evitativo": "Desea la demostración pero le produce alarma la intimidad expuesta.",
+            "Seguro": "Recibe y corresponde el afecto de manera natural y confortable."
+        },
+        team: {
+            "Ansioso": "Monitorea constantemente si su trabajo satisface las expectativas del grupo.",
+            "Evitativo": "Prefiere trabajar de forma autónoma asignándose partes independientes.",
+            "Temeroso-evitativo": "Duda entre integrarse plenamente o mantenerse al margen por cautela.",
+            "Seguro": "Facilita la cohesión y la colaboración fluida entre los miembros."
+        }
+    };
 
-    // Evaluación por Situaciones integrando rasgos Big Five y Atributos
+    if (attachmentReactions[sit] && attachmentReactions[sit][p.attachment]) {
+        r.push(attachmentReactions[sit][p.attachment]);
+    }
+
+    /* 2. REACCIONES ESPECÍFICAS SEGÚN ATRIBUTOS */
     if (sit === "discussion") {
-        if (getC("assertive") >= 3 || getC("confrontational") >= 3) r.push("Aborda la discusión directamente declarando su postura.");
-        if (getC("avoidConflict") >= 3 || getC("reserved") >= 3) r.push("Prefiere pausar el intercambio o evadir el enfrentamiento.");
-        if (getC("analytical") >= 3 || getC("rational") >= 3) r.push("Argumenta con datos objetivos intentando racionalizar el conflicto.");
-        if (getC("impulsive") >= 3 || getC("emotional") >= 3) r.push("Puede reaccionar con intensidad o elevación del tono emocional.");
-        if (getC("diplomatic") >= 3 || getC("tolerant") >= 3) r.push("Busca conciliar posturas y bajar la tensión del ambiente.");
-        if (t.neuroticism >= 3) r.push("Interpreta la discusión con una alta carga de amenaza o tensión.");
+        if (getC("confrontational") >= 3) r.push("Aborda la diferencia de frente sin esquivar el choque.");
+        if (getC("avoidConflict") >= 3) r.push("Aplica tácticas de apaciguamiento para no escalar la tensión.");
+        if (getC("analytical") >= 3 || getC("rational") >= 3) r.push("Intenta desglosar la discusión en puntos lógicos despojados de emoción.");
+        if (getC("impulsive") >= 3) r.push("Puede reaccionar o responder con acaloramiento en el calor del momento.");
+        if (getC("diplomatic") >= 3) r.push("Busca palabras cuidadosas para construir un puente de diálogo.");
+        if (getC("humorous") >= 3) r.push("Utiliza chistes o ironías para descompresionar la conversación.");
     }
 
     if (sit === "message") {
-        if (getC("criticism") >= 3 || getC("distrustful") >= 3) r.push("Cuestiona las intenciones detrás de la falta de respuesta.");
-        if (getC("approval") >= 3 || getC("jealous") >= 3) r.push("Genera especulaciones sobre la vigencia del interés del otro.");
-        if (getC("independent") >= 3 || getC("patient") >= 3) r.push("No le da mayor importancia y continúa con sus actividades.");
-        if (getC("impatient") >= 3) r.push("Siente urgencia por recibir una aclaración inmediata.");
+        if (getC("impatient") >= 3) r.push("Revisa recurrentemente el teléfono exigiendo una respuesta veloz.");
+        if (getC("distrustful") >= 3) r.push("Asume que la demora oculta intenciones o desinterés deliberado.");
+        if (getC("independent") >= 3 || getC("patient") >= 3) r.push("Ocupa su atención en sus propios asuntos sin darle relevancia.");
+        if (getC("approval") >= 3) r.push("Revisa sus últimos mensajes buscando si dijo algo inapropiado.");
     }
 
     if (sit === "space") {
-        if (getC("space") >= 3 || getC("independent") >= 3) r.push("Comprende la necesidad de distancia e incluso la valora.");
-        if (getC("protective") >= 3 || getC("cooperative") >= 3) r.push("Ofrece apoyo procurando mantener el vínculo seguro.");
-        if (getC("controlling") >= 3 || getC("pessimistic") >= 3) r.push("Siente incomodidad ante la pérdida de previsibilidad.");
+        if (getC("space") >= 3) r.push("Muestra empatía natural pues comprende la necesidad de soledad.");
+        if (getC("controlling") >= 3) r.push("Intenta poner condiciones o plazos a la distancia solicitada.");
+        if (getC("protective") >= 3) r.push("Asegura su disponibilidad por si la otra persona llega a necesitarlo.");
     }
 
     if (sit === "criticism") {
-        if (getC("criticism") >= 3 || getC("perfectionist") >= 3) r.push("Recibe la observación a la defensiva o con marcada frustración.");
-        if (getC("flexible") >= 3 || getC("adaptable") >= 3 || getC("curious") >= 3) r.push("Examina la crítica para evaluar si puede aprender algo de ella.");
-        if (getC("assertive") >= 3 || getC("direct") >= 3) r.push("Aclara inmediatamente su punto de vista ante el señalamiento.");
+        if (getC("criticism") >= 3) r.push("Toma el comentario con alta sensibilidad marcando un tono defensivo.");
+        if (getC("perfectionist") >= 3) r.push("Se autocritica con dureza o argumenta exhaustivamente para justificarse.");
+        if (getC("flexible") >= 3 || getC("tolerant") >= 3) r.push("Recibe la observación como un insumo valioso para corregir.");
+        if (getC("direct") >= 3) r.push("Pide aclaraciones puntuales sobre qué se espera que cambie.");
     }
 
     if (sit === "jealousy") {
-        if (getC("jealous") >= 3 || getC("distrustful") >= 3) r.push("Muestra suspicacia activa y requiere validación del vínculo.");
-        if (getC("rational") >= 3 || getC("serious") >= 3) r.push("Analiza objetivamente la situación antes de juzgar.");
-        if (getC("humorous") >= 3) r.push("Usa el humor como mecanismo para quitarle tensión al momento.");
+        if (getC("jealous") >= 3) r.push("Activa una postura vigilante e inquisitiva hacia la situación.");
+        if (getC("rational") >= 3) r.push("Aísla las sospechas infundadas exigiendo evidencias concretas.");
+        if (getC("assertive") >= 3) r.push("Plantea sus dudas directamente sin recurrir a indirectas.");
     }
 
     if (sit === "failure") {
-        if (getC("persistent") >= 3 || getC("optimistic") >= 3) r.push("Reencuadra la dificultad buscando alternativas para reintentarlo.");
-        if (getC("pessimistic") >= 3 || t.neuroticism >= 3) r.push("Se enfoca en los aspectos negativos o en la frustración sufrida.");
-        if (getC("creative") >= 3 || getC("spontaneous") >= 3) r.push("Ideará caminos no convencionales para resolver la situación.");
+        if (getC("persistent") >= 3) r.push("Insiste inmediatamente buscando corregir la falla cometida.");
+        if (getC("optimistic") >= 3) r.push("Conserva la calma enfocándose en las lecciones del tropiezo.");
+        if (getC("pessimistic") >= 3) r.push("Proyecta que las cosas continuarán saliendo mal a futuro.");
+        if (getC("creative") >= 3) r.push("Diseña una estrategia totalmente diferente para intentar de nuevo.");
     }
 
     if (sit === "change") {
-        if (getC("flexible") >= 3 || getC("adventurous") >= 3) r.push("Se adapta rápidamente a la nueva dirección sin mayor estrés.");
-        if (getC("traditional") >= 3 || getC("perfectionist") >= 3 || getC("controlling") >= 3) r.push("Siente resistencia y desestabilización ante la alteración del plan.");
+        if (getC("adaptable") >= 3 || getC("flexible") >= 3) r.push("Acomoda su agenda e ideas sin mayor resistencia.");
+        if (getC("traditional") >= 3 || getC("controlling") >= 3) r.push("Expresa marcada molestia por la ruptura del plan original.");
+        if (getC("spontaneous") >= 3) r.push("Encuentra estimulante la imprevista vuelta de tuerca.");
     }
 
     if (sit === "affection") {
-        if (getC("empathetic") >= 3 || getC("social") >= 3) r.push("Responde con calidez y apertura hacia la demostración.");
-        if (getC("reserved") >= 3 || getC("serious") >= 3) r.push("Puede reaccionar de forma sobria o más contenida.");
+        if (getC("empathetic") >= 3 || getC("social") >= 3) r.push("Expresa una calidez expansiva al conectar afectivamente.");
+        if (getC("reserved") >= 3 || getC("serious") >= 3) r.push("Responde con moderación sutil evitando demostraciones eufóricas.");
     }
 
     if (sit === "team") {
-        if (getC("leader") >= 3 || getC("assertive") >= 3) r.push("Tiende a coordinar la estructura y tomar la iniciativa.");
-        if (getC("follower") >= 3 || getC("cooperative") >= 3) r.push("Prefiere colaborar siguiendo la dirección establecida.");
-        if (getC("recognition") >= 3 || getC("competitive") >= 3) r.push("Procura destacar en su aporte individual.");
+        if (getC("leader") >= 3) r.push("Toma el mando del grupo definiendo roles y repartiendo cargas.");
+        if (getC("cooperative") >= 3) r.push("Facilita la tarea colectiva ofreciéndose para lo que sea necesario.");
+        if (getC("competitive") >= 3 || getC("recognition") >= 3) r.push("Busca que su contribución individual quede bien visibilizada.");
+        if (getC("follower") >= 3) r.push("Espera directivas claras antes de ejecutar su parte asignada.");
     }
 
-    if (r.length === 1) {
-        r.push("Mantiene una actitud moderada adaptándose según el curso del evento.");
+    if (r.length < 2) {
+        if (t.extraversion >= 3) r.push("Mantiene una actitud expresiva y comunicativa durante el evento.");
+        else if (t.neuroticism >= 3) r.push("Procesa la situación con cautela e inquietud interna.");
+        else r.push("Mantiene una conducta medida y adaptable según el contexto.");
     }
 
     return r;
@@ -1597,57 +1655,54 @@ function getReaction(p, other, sit) {
 function generateDynamic(a, b, sit) {
     const ca = a.characteristics || {};
     const cb = b.characteristics || {};
-
     const hasA = id => (ca[id] || 0) >= 3;
     const hasB = id => (cb[id] || 0) >= 3;
 
-    // Choques específicos por combinación completa
-    if ((hasA("controlling") && hasB("controlling")) || (hasA("leader") && hasB("leader"))) {
+    if ((hasA("controlling") || hasA("leader")) && (hasB("controlling") || hasB("leader"))) {
         return {
-            text: `${a.name} y ${b.name} tienen personalidades directivas o con fuerte necesidad de control.`,
-            tension: "Posible disputa por la dirección, liderazgo o la forma de resolver las cosas."
+            text: `${a.name} y ${b.name} poseen tendencias a dirigir y tomar el control.`,
+            tension: "Peligro de lucha de poder o imposición sobre quién define las reglas en esta situación."
         };
     }
 
-    if ((hasA("avoidConflict") && hasB("avoidConflict")) || (a.attachment === "Evitativo" && b.attachment === "Evitativo")) {
+    if ((hasA("confrontational") || hasA("direct")) && (hasB("avoidConflict") || hasB("reserved"))) {
         return {
-            text: "Ambos tienden a distanciarse o evadir los temas difíciles para no generar incomodidad.",
-            tension: "Acumulación de asuntos no resueltos por falta de abordaje explícito."
+            text: `${a.name} busca aclarar las cosas de frente mientras que ${b.name} tiende a replegarse.`,
+            tension: "Sensación de persecución por un lado y de evasión frustrante por el otro."
         };
     }
 
-    if ((a.attachment === "Ansioso" && b.attachment === "Evitativo") || (b.attachment === "Ansioso" && a.attachment === "Evitativo")) {
+    if (a.attachment === "Ansioso" && b.attachment === "Evitativo") {
         return {
-            text: "Se genera un patrón de búsqueda de reaseguro por un lado y distanciamiento defensivo por el otro.",
-            tension: "Ciclo donde la insistencia de uno aumenta el retiro del otro."
+            text: `${a.name} reactiva su necesidad de acercamiento y reaseguro mientras ${b.name} busca poner distancia.`,
+            tension: "Ciclo de persecución-distanciamiento donde la insistencia incrementa el aislamiento."
         };
     }
 
-    if ((hasA("perfectionist") || hasA("analytical")) && (hasB("spontaneous") || hasB("impulsive"))) {
+    if (b.attachment === "Ansioso" && a.attachment === "Evitativo") {
         return {
-            text: `${a.name} aporta estructura y detalle, mientras que ${b.name} aporta espontaneidad y velocidad.`,
-            tension: "Divergencia entre la necesidad de orden/análisis y el actuar impulsivo."
+            text: `${b.name} reactiva su necesidad de reaseguro mientras ${a.name} se repliega defensivamente.`,
+            tension: "La búsqueda de certeza de una parte choca con la incomodidad a la intimidad de la otra."
         };
     }
 
-    if ((hasA("competitive") && hasB("competitive"))) {
+    if ((hasA("impulsive") || hasA("emotional")) && (hasB("rational") || hasB("analytical"))) {
         return {
-            text: "Existe una fuerte orientación al logro en ambos perfiles que estimula el rendimiento.",
-            tension: "Riesgo de convertir el intercambio en una competencia entre partes."
+            text: `${a.name} se expresa desde la intensidad del momento mientras ${b.name} intenta enfriar y analizar.`,
+            tension: "Sensación de insensibilidad por parte de uno y de irracionalidad por parte del otro."
         };
     }
 
-    if ((hasA("empathetic") || hasA("cooperative")) && (hasB("empathetic") || hasB("cooperative"))) {
+    if ((hasA("cooperative") || hasA("tolerant")) && (hasB("cooperative") || hasB("tolerant"))) {
         return {
-            text: "La dinámica fluye con alta empatía, escucha mutua y disposición a construir acuerdos.",
-            tension: "Baja tensión aparente; posible postergación de posturas individuales para mantener el clima."
+            text: "Ambas personas cuentan con disposición al entendimiento y a la búsqueda de soluciones integradoras.",
+            tension: "Tensión muy baja; riesgo de evadir desacuerdos genuinos con tal de preservar el clima."
         };
     }
 
-    // Dinámica por defecto integrando estilos globales
     return {
-        text: `${a.name} (apego ${a.attachment.toLowerCase()}) interactúa con ${b.name} (apego ${b.attachment.toLowerCase()}). La mezcla entre sus tendencias generales condicionará el acuerdo.`,
-        tension: "Diferencia de ritmos emocionales y estilo de comunicación durante la situación."
+        text: `En esta situación (${sit}), la combinación entre el apego ${a.attachment.toLowerCase()} de ${a.name} y el apego ${b.attachment.toLowerCase()} de ${b.name} definirá la sintonía.`,
+        tension: "Manejo divergente de las expectativas emocionales e incomodidades en la interacción."
     };
 }
 
